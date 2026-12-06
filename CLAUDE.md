@@ -14,7 +14,7 @@ Saumitra Phatak's personal essay blog and memoir home — a static website, not
 a generic content site. It includes 13 honest, first-person essays written
 over 4+ years about leaving Mumbai, doing a Physics PhD at Purdue, running
 ultracold-atom experiments, identity, family, and the back-and-forth between
-India and the US. It also hosts *The Distance Between Two Homes*, a 58-page
+India and the US. It also hosts *The Distance Between Two Homes*, a 65-page
 memoir/book that reshapes the essay archive into one continuous story.
 
 This site is also cited from Saumitra's PhD dissertation — chapter epigraphs

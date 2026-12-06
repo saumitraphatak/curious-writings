@@ -60,7 +60,7 @@ curious-writings/
 
 ### Layout
 - `<header>` — site logo "Curious Writings", link to curious96.com
-- `.hero` — tagline "Meaningful yet unnecessary conversations"; 3 stats: 1 Book, 13 Essays, 4+ Years
+- `.hero` — tagline "The distance between two homes, one essay at a time"; 3 stats: 1 Book, 13 Essays, 4+ Years
 - `.filter-bar` — filter buttons by category (All, The Journey, PhD Life, Travel & Home, Philosophy, Personal Growth, Science, मराठी)
 - `.articles-grid` — essay cards; JS shows/hides on filter click
 
@@ -203,10 +203,10 @@ marathi    → Essays in Marathi
 - `.card-meta`: category tag + read time + essay number
 - `.card-excerpt`: 2-sentence teaser
 - `.card-read-link`: "Read essay →"
-- `.card-lang`: "English · Month Year" (or "Marathi · —")
+- `.card-lang`: "English · Month Year" (or "Marathi · Month Year")
 - `.filter-btn.active` for selected filter
 - `.reveal` class for scroll-in animation
 
 ---
 
-*Generated 2026-04-12, updated 2026-09-08 for LLM/RAG ingestion.*
+*Generated 2026-04-12, updated 2026-09-27 for LLM/RAG ingestion.*

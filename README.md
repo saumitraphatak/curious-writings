@@ -14,7 +14,7 @@
 
 *A PhD, Two Homes, and Too Many Questions*
 
-The 58-page memoir reshapes the essay archive into one continuous story. The
+The 65-page memoir reshapes the essay archive into one continuous story. The
 finished PDF and LaTeX source live in `assets/book/`.
 
 ---
