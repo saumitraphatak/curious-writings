@@ -52,6 +52,7 @@
         <a class="hero-btn" href="#timeline">Follow the timeline</a>
         <a class="hero-btn" href="#essays">Browse essays</a>
       </div>
+      <p class="hero-firstvisit">New here? Start with <a href="articles/01-india-usa-travel.html">the first flight out of Mumbai</a>, or let a <a href="#start-here">reading path</a> pick for you.</p>
     </div>
     <aside class="hero-note" aria-label="About this collection">
       <p class="note-kicker">What this is</p>
@@ -75,17 +76,20 @@
         <p class="book-subtitle">A PhD, Two Homes, and Too Many Questions</p>
         <p class="book-description">The essays now belong to one story: leaving Mumbai, learning to live and do science in America, watching one atom appear, bringing my parents into the world I had built, and slowly becoming the latest version of myself.</p>
         <blockquote>“Everything can be fixed, and what cannot be fixed can be lived without.”</blockquote>
-        <p class="book-context">Read this first if you want the continuous version. The archive below keeps the original essays alive in the order they were written.</p>
+        <p class="book-context">New here, or short on time? Start with the book — it is the whole story in one sitting, the thirteen essays rewoven into one. The archive below keeps every original essay alive, in the order it was written.</p>
         <div class="book-meta" aria-label="Book details">
           <span>65 pages</span>
           <span>13 essays reshaped</span>
+          <span>Free PDF</span>
           <span>2026 edition</span>
         </div>
         <div class="hero-actions book-actions">
           <a class="hero-btn primary" href="assets/book/the-distance-between-two-homes.pdf" target="_blank" rel="noopener">Read PDF</a>
+          <button type="button" class="hero-btn book-listen-btn" id="bookListenBtn" aria-expanded="false" aria-controls="bookAudioPlayer">🎧 Listen to Audiobook</button>
           <a class="hero-btn" href="assets/book/the-distance-between-two-homes.pdf" download>Download PDF</a>
           <a class="text-download" href="assets/book/the-distance-between-two-homes.tex" download>LaTeX source ↓</a>
         </div>
+        <div id="bookAudioPlayer" class="book-audio-player" hidden></div>
       </div>
     </div>
   </section>
@@ -178,6 +182,13 @@
   <hr class="divider">
 
   <div class="filter-shell" id="essays">
+    <div class="section-intro timeline-intro">
+      <div>
+        <p class="hero-eyebrow">The archive</p>
+        <h2>All thirteen, in the order they happened</h2>
+      </div>
+      <p>Four years of noticing things out loud — first flights, lab nights, trips home, one trapped atom, and two homes that kept trading places. Pick a mood, search a word, or just start at #01 and read down.</p>
+    </div>
     <div class="search-wrap">
       <span class="search-icon">⌕</span>
       <input id="essaySearch" type="search" placeholder="Search essays by theme, title, year..." autocomplete="off" aria-label="Search essays">
@@ -559,5 +570,6 @@ document.querySelectorAll('.article-card').forEach(card => {
   footer.appendChild(hint);
 });
 </script>
+<script src="js/book-player.js"></script>
 </body>
 </html>

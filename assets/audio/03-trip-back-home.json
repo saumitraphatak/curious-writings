@@ -1,0 +1,57 @@
+{
+  "slug": "03-trip-back-home",
+  "voice": "en-US-AvaMultilingualNeural",
+  "duration": 373.25,
+  "cues": [
+    {
+      "index": 0,
+      "start": 11.26,
+      "end": 28.39
+    },
+    {
+      "index": 1,
+      "start": 28.39,
+      "end": 61.2
+    },
+    {
+      "index": 2,
+      "start": 61.2,
+      "end": 92.02
+    },
+    {
+      "index": 3,
+      "start": 92.02,
+      "end": 156.12
+    },
+    {
+      "index": 4,
+      "start": 156.12,
+      "end": 190.39
+    },
+    {
+      "index": 5,
+      "start": 190.39,
+      "end": 228.36
+    },
+    {
+      "index": 6,
+      "start": 228.36,
+      "end": 271.13
+    },
+    {
+      "index": 7,
+      "start": 271.13,
+      "end": 304.06
+    },
+    {
+      "index": 8,
+      "start": 304.06,
+      "end": 341.9
+    },
+    {
+      "index": 9,
+      "start": 341.9,
+      "end": 373.25
+    }
+  ]
+}

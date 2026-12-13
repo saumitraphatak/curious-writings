@@ -1,0 +1,72 @@
+{
+  "slug": "08-achievements",
+  "voice": "en-US-AvaMultilingualNeural",
+  "duration": 353.3,
+  "cues": [
+    {
+      "index": 0,
+      "start": 7.68,
+      "end": 53.71
+    },
+    {
+      "index": 1,
+      "start": 53.71,
+      "end": 85.66
+    },
+    {
+      "index": 2,
+      "start": 85.66,
+      "end": 119.38
+    },
+    {
+      "index": 3,
+      "start": 119.38,
+      "end": 121.85
+    },
+    {
+      "index": 4,
+      "start": 121.85,
+      "end": 155.33
+    },
+    {
+      "index": 5,
+      "start": 155.33,
+      "end": 181.27
+    },
+    {
+      "index": 6,
+      "start": 181.27,
+      "end": 218.02
+    },
+    {
+      "index": 7,
+      "start": 218.02,
+      "end": 219.89
+    },
+    {
+      "index": 8,
+      "start": 219.89,
+      "end": 245.28
+    },
+    {
+      "index": 9,
+      "start": 245.28,
+      "end": 276.14
+    },
+    {
+      "index": 10,
+      "start": 276.14,
+      "end": 302.21
+    },
+    {
+      "index": 11,
+      "start": 302.21,
+      "end": 336.22
+    },
+    {
+      "index": 12,
+      "start": 336.22,
+      "end": 353.3
+    }
+  ]
+}

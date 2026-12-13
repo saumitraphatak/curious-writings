@@ -1,0 +1,57 @@
+{
+  "slug": "02-usa-two-weeks",
+  "voice": "en-US-AvaMultilingualNeural",
+  "duration": 374.04,
+  "cues": [
+    {
+      "index": 0,
+      "start": 14.4,
+      "end": 31.99
+    },
+    {
+      "index": 1,
+      "start": 31.99,
+      "end": 79.39
+    },
+    {
+      "index": 2,
+      "start": 79.39,
+      "end": 117.5
+    },
+    {
+      "index": 3,
+      "start": 117.5,
+      "end": 143.86
+    },
+    {
+      "index": 4,
+      "start": 143.86,
+      "end": 177.0
+    },
+    {
+      "index": 5,
+      "start": 177.0,
+      "end": 204.48
+    },
+    {
+      "index": 6,
+      "start": 204.48,
+      "end": 255.6
+    },
+    {
+      "index": 7,
+      "start": 255.6,
+      "end": 286.51
+    },
+    {
+      "index": 8,
+      "start": 286.51,
+      "end": 331.44
+    },
+    {
+      "index": 9,
+      "start": 331.44,
+      "end": 374.04
+    }
+  ]
+}

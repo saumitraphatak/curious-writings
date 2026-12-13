@@ -1,0 +1,97 @@
+{
+  "slug": "12-boston-experience",
+  "voice": "en-US-AvaMultilingualNeural",
+  "duration": 379.27,
+  "cues": [
+    {
+      "index": 0,
+      "start": 12.17,
+      "end": 51.86
+    },
+    {
+      "index": 1,
+      "start": 51.86,
+      "end": 95.09
+    },
+    {
+      "index": 2,
+      "start": 95.09,
+      "end": 134.57
+    },
+    {
+      "index": 3,
+      "start": 134.57,
+      "end": 184.66
+    },
+    {
+      "index": 4,
+      "start": 184.66,
+      "end": 187.63
+    },
+    {
+      "index": 5,
+      "start": 187.63,
+      "end": 196.68
+    },
+    {
+      "index": 6,
+      "start": 196.68,
+      "end": 213.24
+    },
+    {
+      "index": 7,
+      "start": 213.24,
+      "end": 219.29
+    },
+    {
+      "index": 8,
+      "start": 219.29,
+      "end": 223.63
+    },
+    {
+      "index": 9,
+      "start": 223.63,
+      "end": 235.2
+    },
+    {
+      "index": 10,
+      "start": 235.2,
+      "end": 242.04
+    },
+    {
+      "index": 11,
+      "start": 242.04,
+      "end": 244.32
+    },
+    {
+      "index": 12,
+      "start": 244.32,
+      "end": 262.97
+    },
+    {
+      "index": 13,
+      "start": 262.97,
+      "end": 280.2
+    },
+    {
+      "index": 14,
+      "start": 280.2,
+      "end": 308.98
+    },
+    {
+      "index": 15,
+      "start": 308.98,
+      "end": 310.92
+    },
+    {
+      "index": 16,
+      "start": 310.92,
+      "end": 335.59
+    },
+    {
+      "index": 17,
+      "start": 335.59,
+      "end": 379.27
+    }
+  ]
+}

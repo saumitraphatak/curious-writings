@@ -1,0 +1,72 @@
+{
+  "slug": "06-india-trip-2022",
+  "voice": "en-US-AvaMultilingualNeural",
+  "duration": 365.42,
+  "cues": [
+    {
+      "index": 0,
+      "start": 13.73,
+      "end": 42.94
+    },
+    {
+      "index": 1,
+      "start": 42.94,
+      "end": 75.1
+    },
+    {
+      "index": 2,
+      "start": 75.1,
+      "end": 99.86
+    },
+    {
+      "index": 3,
+      "start": 99.86,
+      "end": 145.2
+    },
+    {
+      "index": 4,
+      "start": 145.2,
+      "end": 187.97
+    },
+    {
+      "index": 5,
+      "start": 187.97,
+      "end": 189.84
+    },
+    {
+      "index": 6,
+      "start": 189.84,
+      "end": 217.97
+    },
+    {
+      "index": 7,
+      "start": 217.97,
+      "end": 248.66
+    },
+    {
+      "index": 8,
+      "start": 248.66,
+      "end": 278.54
+    },
+    {
+      "index": 9,
+      "start": 278.54,
+      "end": 280.42
+    },
+    {
+      "index": 10,
+      "start": 280.42,
+      "end": 305.26
+    },
+    {
+      "index": 11,
+      "start": 305.26,
+      "end": 331.01
+    },
+    {
+      "index": 12,
+      "start": 331.01,
+      "end": 365.42
+    }
+  ]
+}

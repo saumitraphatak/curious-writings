@@ -1,0 +1,42 @@
+{
+  "slug": "04-im-confused",
+  "voice": "en-US-AvaMultilingualNeural",
+  "duration": 269.38,
+  "cues": [
+    {
+      "index": 0,
+      "start": 12.82,
+      "end": 40.46
+    },
+    {
+      "index": 1,
+      "start": 40.46,
+      "end": 107.69
+    },
+    {
+      "index": 2,
+      "start": 107.69,
+      "end": 149.02
+    },
+    {
+      "index": 3,
+      "start": 149.02,
+      "end": 186.84
+    },
+    {
+      "index": 4,
+      "start": 186.84,
+      "end": 212.47
+    },
+    {
+      "index": 5,
+      "start": 212.47,
+      "end": 251.71
+    },
+    {
+      "index": 6,
+      "start": 251.71,
+      "end": 269.38
+    }
+  ]
+}

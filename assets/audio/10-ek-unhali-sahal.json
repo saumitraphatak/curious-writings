@@ -1,0 +1,47 @@
+{
+  "slug": "10-ek-unhali-sahal",
+  "voice": "mr-IN-AarohiNeural",
+  "duration": 291.46,
+  "cues": [
+    {
+      "index": 0,
+      "start": 14.45,
+      "end": 32.71
+    },
+    {
+      "index": 1,
+      "start": 32.71,
+      "end": 78.36
+    },
+    {
+      "index": 2,
+      "start": 78.36,
+      "end": 118.99
+    },
+    {
+      "index": 3,
+      "start": 118.99,
+      "end": 162.41
+    },
+    {
+      "index": 4,
+      "start": 162.41,
+      "end": 195.7
+    },
+    {
+      "index": 5,
+      "start": 195.7,
+      "end": 233.38
+    },
+    {
+      "index": 6,
+      "start": 233.38,
+      "end": 266.42
+    },
+    {
+      "index": 7,
+      "start": 266.42,
+      "end": 291.46
+    }
+  ]
+}

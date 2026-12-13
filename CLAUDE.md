@@ -241,7 +241,8 @@ link — this is existing, intentional (if oddly named) reuse, not a bug.
 - Category tags are color-coded (journey=blue, phd=purple, travel=green, philosophy=amber, science=teal, marathi=saffron)
 - Cards have a `.reveal` class for scroll-in animation
 - Mobile: cards stack single column; filter bar scrolls horizontally
-- No dark mode (light, paper-white aesthetic)
+- Dark mode toggle (`#themeToggle` in `curious-writings.html`), persisted via `localStorage` (`cw-theme`) — not a paper-white-only design
+- Homepage (`curious-writings.html`) also includes a book-feature section (`#book`), a "Story map" timeline section (`#timeline`), a "Read by story arc" reader-paths section (`#start-here`), and an essay search box (`#essaySearch`) — not just the card grid
 
 ---
 

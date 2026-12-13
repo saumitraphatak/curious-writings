@@ -1,0 +1,67 @@
+{
+  "slug": "05-fall-2022",
+  "voice": "en-US-AvaMultilingualNeural",
+  "duration": 440.81,
+  "cues": [
+    {
+      "index": 0,
+      "start": 13.46,
+      "end": 54.77
+    },
+    {
+      "index": 1,
+      "start": 54.77,
+      "end": 95.04
+    },
+    {
+      "index": 2,
+      "start": 95.04,
+      "end": 159.6
+    },
+    {
+      "index": 3,
+      "start": 159.6,
+      "end": 202.8
+    },
+    {
+      "index": 4,
+      "start": 202.8,
+      "end": 237.5
+    },
+    {
+      "index": 5,
+      "start": 237.5,
+      "end": 275.86
+    },
+    {
+      "index": 6,
+      "start": 275.86,
+      "end": 321.82
+    },
+    {
+      "index": 7,
+      "start": 321.82,
+      "end": 334.13
+    },
+    {
+      "index": 8,
+      "start": 334.13,
+      "end": 337.01
+    },
+    {
+      "index": 9,
+      "start": 337.01,
+      "end": 379.34
+    },
+    {
+      "index": 10,
+      "start": 379.34,
+      "end": 405.46
+    },
+    {
+      "index": 11,
+      "start": 405.46,
+      "end": 440.81
+    }
+  ]
+}

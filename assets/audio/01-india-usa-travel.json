@@ -1,0 +1,72 @@
+{
+  "slug": "01-india-usa-travel",
+  "voice": "en-US-AvaMultilingualNeural",
+  "duration": 419.4,
+  "cues": [
+    {
+      "index": 0,
+      "start": 4.58,
+      "end": 30.74
+    },
+    {
+      "index": 1,
+      "start": 30.74,
+      "end": 79.37
+    },
+    {
+      "index": 2,
+      "start": 79.37,
+      "end": 99.38
+    },
+    {
+      "index": 3,
+      "start": 99.38,
+      "end": 128.71
+    },
+    {
+      "index": 4,
+      "start": 128.71,
+      "end": 174.24
+    },
+    {
+      "index": 5,
+      "start": 174.24,
+      "end": 205.08
+    },
+    {
+      "index": 6,
+      "start": 205.08,
+      "end": 232.2
+    },
+    {
+      "index": 7,
+      "start": 232.2,
+      "end": 263.66
+    },
+    {
+      "index": 8,
+      "start": 263.66,
+      "end": 305.78
+    },
+    {
+      "index": 9,
+      "start": 305.78,
+      "end": 316.7
+    },
+    {
+      "index": 10,
+      "start": 316.7,
+      "end": 363.26
+    },
+    {
+      "index": 11,
+      "start": 363.26,
+      "end": 395.86
+    },
+    {
+      "index": 12,
+      "start": 395.86,
+      "end": 419.4
+    }
+  ]
+}
