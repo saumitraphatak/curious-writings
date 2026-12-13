@@ -39,6 +39,7 @@
     var isScrubbing = false;
     var voiceMode = localStorage.getItem('cw-voice') === 'male' ? 'male' : 'female';
     var manifestCache = {};
+    var maleAvailable = null;
     var audioWired = false;
     var MANIFEST_URL = { female: 'assets/audio/book/manifest.json', male: 'assets/audio/book/male/manifest.json' };
 
@@ -97,8 +98,21 @@
           restoreState();
         });
     }
+    function markMaleDisabled() {
+      var m = container.querySelector('.ls-voice-opt[data-voice="male"]');
+      if (m) { m.disabled = true; m.title = 'Studio male voice coming soon'; }
+    }
+    function checkMaleAvailability() {
+      if (!container.querySelector('.ls-voice-opt[data-voice="male"]')) return;
+      if (maleAvailable === true) return;
+      if (maleAvailable === false) { markMaleDisabled(); return; }
+      getManifest('male')
+        .then(function () { maleAvailable = true; })
+        .catch(function () { maleAvailable = false; markMaleDisabled(); });
+    }
     function switchVoice(mode) {
       if (mode === voiceMode) return;
+      if (mode === 'male' && maleAvailable === false) return;
       var opts = container.querySelectorAll('.ls-voice-opt');
       opts.forEach(function (o) { o.disabled = true; });
       getManifest(mode).then(function (data) {
@@ -111,9 +125,9 @@
         renderPlayer();
         loadChapter(idx, t, wasPlaying);
       }).catch(function () {
+        maleAvailable = false;
         opts.forEach(function (o) { o.disabled = false; });
-        var titleEl = container.querySelector('.bk-chapter-title');
-        if (titleEl) titleEl.textContent = 'Male audiobook not generated yet';
+        markMaleDisabled();
       });
     }
 
@@ -165,6 +179,7 @@
       });
 
       wireEvents();
+      checkMaleAvailability();
     }
 
     function wireEvents() {
