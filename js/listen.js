@@ -32,8 +32,12 @@
     var isMarathi = (document.documentElement.lang || '').toLowerCase().indexOf('mr') === 0;
     var titleEl = header.querySelector('h1');
     var essayTitle = titleEl ? titleEl.textContent.trim() : 'Essay';
-    var mp3Src = '../assets/audio/' + slug + '.mp3';
-    var cueSrc = '../assets/audio/' + slug + '.json';
+    var VOICE_KEY = 'cw-voice';
+    var voiceMode = localStorage.getItem(VOICE_KEY) === 'male' ? 'male' : 'female';
+    var SRC = {
+      female: { mp3: '../assets/audio/' + slug + '.mp3',      cue: '../assets/audio/' + slug + '.json' },
+      male:   { mp3: '../assets/audio/male/' + slug + '.mp3', cue: '../assets/audio/male/' + slug + '.json' }
+    };
     var posKey = 'cw-pos-' + slug;
 
     // Collect readable blocks in .article-body matching generate_audiobooks.py
@@ -60,6 +64,7 @@
         '<div class="ls-actions">' +
           '<button type="button" class="ls-chip ls-skip-back" title="Back 15 seconds" aria-label="Back 15 seconds">↺ 15s</button>' +
           '<button type="button" class="ls-chip ls-skip-fwd" title="Forward 15 seconds" aria-label="Forward 15 seconds">15s ↻</button>' +
+          '<button type="button" class="ls-chip ls-voice" title="Switch narration voice" aria-label="Switch narration voice">' + (voiceMode === 'male' ? '♂ Male' : '♀ Female') + '</button>' +
           '<button type="button" class="ls-chip ls-speed" title="Playback speed" aria-label="Change playback speed">1×</button>' +
         '</div>' +
       '</div>' +
@@ -107,6 +112,7 @@
     var skipBackBtn = card.querySelector('.ls-skip-back');
     var skipFwdBtn = card.querySelector('.ls-skip-fwd');
     var speedBtn = card.querySelector('.ls-speed');
+    var voiceBtn = card.querySelector('.ls-voice');
     var rangeEl = card.querySelector('.ls-range');
     var curEl = card.querySelector('.ls-cur');
     var durEl = card.querySelector('.ls-dur');
@@ -121,7 +127,7 @@
     // State
     var audio = new Audio();
     audio.preload = 'metadata';
-    audio.src = mp3Src;
+    audio.src = SRC[voiceMode].mp3;
 
     var rate = getSavedRate();
     var cues = [];
@@ -271,39 +277,49 @@
       updateHighlight(audio.currentTime);
     }
 
-    // Load cues JSON and attach paragraph jump buttons
-    fetch(cueSrc)
-      .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (data) {
-        if (!data || !Array.isArray(data.cues)) return;
-        cues = data.cues;
-        if (data.duration && !isFinite(audio.duration)) {
-          durEl.textContent = formatTime(data.duration);
-        }
-        cues.forEach(function (cue) {
-          var blk = blocks[cue.index];
-          if (!blk) return;
-          blk.classList.add('ls-para-seekable');
-          var jBtn = document.createElement('button');
-          jBtn.type = 'button';
-          jBtn.className = 'ls-para-jump';
-          jBtn.title = 'Listen from here (' + formatTime(cue.start) + ')';
-          jBtn.setAttribute('aria-label', 'Listen from this paragraph');
-          jBtn.textContent = '▶';
-          jBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            if (usingFallback) return;
-            hasStarted = true;
-            miniDismissed = false;
-            audio.currentTime = cue.start;
-            audio.playbackRate = rate;
-            audio.play();
-            setupMediaSession();
+    // Load cues JSON and attach paragraph jump buttons (re-runnable on voice switch)
+    var jumpBtns = [];
+    function loadCues(url) {
+      cues = [];
+      jumpBtns.forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
+      jumpBtns = [];
+      blocks.forEach(function (b) { b.classList.remove('ls-para-seekable'); });
+      clearHighlight();
+      fetch(url)
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.cues)) return;
+          cues = data.cues;
+          if (data.duration && !isFinite(audio.duration)) {
+            durEl.textContent = formatTime(data.duration);
+          }
+          cues.forEach(function (cue) {
+            var blk = blocks[cue.index];
+            if (!blk) return;
+            blk.classList.add('ls-para-seekable');
+            var jBtn = document.createElement('button');
+            jBtn.type = 'button';
+            jBtn.className = 'ls-para-jump';
+            jBtn.title = 'Listen from here (' + formatTime(cue.start) + ')';
+            jBtn.setAttribute('aria-label', 'Listen from this paragraph');
+            jBtn.textContent = '▶';
+            jBtn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              if (usingFallback) return;
+              hasStarted = true;
+              miniDismissed = false;
+              audio.currentTime = cue.start;
+              audio.playbackRate = rate;
+              audio.play();
+              setupMediaSession();
+            });
+            blk.appendChild(jBtn);
+            jumpBtns.push(jBtn);
           });
-          blk.appendChild(jBtn);
-        });
-      })
-      .catch(function () {});
+        })
+        .catch(function () {});
+    }
+    loadCues(SRC[voiceMode].cue);
 
     // Audio events
     audio.addEventListener('loadedmetadata', function () {
@@ -334,11 +350,11 @@
     // Fallback to chunked Web Speech API if MP3 fails to load
     audio.addEventListener('error', function () {
       usingFallback = true;
-      statusEl.textContent = 'Browser voice fallback';
+      statusEl.textContent = voiceMode === 'male' ? 'Male voice · device' : 'Browser voice fallback';
       skipBackBtn.hidden = true;
       skipFwdBtn.hidden = true;
       card.querySelector('.ls-scrubber-row').hidden = true;
-      card.querySelector('.ls-hint').textContent = 'Using device speech synthesis';
+      card.querySelector('.ls-hint').textContent = (voiceMode === 'male' ? 'Studio male voice not generated yet' : 'Studio voice unavailable') + ' — using device speech';
     });
 
     var speechActive = false;
@@ -362,16 +378,22 @@
       speakNextChunk();
     }
 
+    var MALE_RE = /david|james|guy|andrew|brian|christopher|eric|roger|mark|paul|george|daniel|alex|fred|\bmale\b|ravi|prabhat|madhur/i;
+    var FEMALE_RE = /ava|jenny|aria|emma|michelle|samantha|allison|susan|karen|moira|tessa|zira|\bfemale\b|neerja|swara|heera|aarohi/i;
     function pickBestVoice() {
       var voices = window.speechSynthesis.getVoices() || [];
       var targetLang = isMarathi ? 'mr' : 'en';
       var matching = voices.filter(function (v) {
         return v.lang.toLowerCase().indexOf(targetLang) === 0;
       });
-      var preferred = matching.filter(function (v) {
-        return /natural|neural|google|samantha|ava|emma|allison|aria|jenny|aarohi/i.test(v.name);
+      if (!matching.length) matching = voices.slice();
+      var genderRe = voiceMode === 'male' ? MALE_RE : FEMALE_RE;
+      var gendered = matching.filter(function (v) { return genderRe.test(v.name); });
+      var pool = gendered.length ? gendered : matching;
+      var preferred = pool.filter(function (v) {
+        return /natural|neural|google|premium|enhanced/i.test(v.name);
       });
-      return preferred[0] || matching[0] || voices[0] || null;
+      return preferred[0] || pool[0] || voices[0] || null;
     }
 
     function speakNextChunk() {
@@ -413,6 +435,31 @@
     skipFwdBtn.addEventListener('click', function () { seekBy(15); });
     speedBtn.addEventListener('click', cycleSpeed);
     miniSpeed.addEventListener('click', cycleSpeed);
+
+    function setVoice(mode) {
+      if (mode === voiceMode) return;
+      var wasPlaying = (!usingFallback && !audio.paused) || (usingFallback && speechActive);
+      try { audio.pause(); } catch (e) {}
+      if (usingFallback && 'speechSynthesis' in window) { window.speechSynthesis.cancel(); }
+      speechActive = false; speechIdx = 0; usingFallback = false;
+      clearHighlight();
+      voiceMode = mode;
+      localStorage.setItem(VOICE_KEY, mode);
+      voiceBtn.textContent = mode === 'male' ? '♂ Male' : '♀ Female';
+      skipBackBtn.hidden = false;
+      skipFwdBtn.hidden = false;
+      card.querySelector('.ls-scrubber-row').hidden = false;
+      card.querySelector('.ls-hint').textContent = 'Click ▶ beside any paragraph to jump there';
+      statusEl.textContent = 'Ready to listen';
+      audio.src = SRC[mode].mp3;
+      audio.playbackRate = rate;
+      loadCues(SRC[mode].cue);
+      updateProgressUI();
+      if (wasPlaying) { hasStarted = true; miniDismissed = false; togglePlay(); }
+    }
+    voiceBtn.addEventListener('click', function () {
+      setVoice(voiceMode === 'male' ? 'female' : 'male');
+    });
 
     mini.querySelectorAll('.ls-mini-skip').forEach(function (btn) {
       btn.addEventListener('click', function () {
