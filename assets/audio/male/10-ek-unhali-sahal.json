@@ -1,0 +1,47 @@
+{
+  "slug": "10-ek-unhali-sahal",
+  "voice": "mr-IN-ManoharNeural",
+  "duration": 269.8,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 17.71
+    },
+    {
+      "index": 1,
+      "start": 17.71,
+      "end": 61.85
+    },
+    {
+      "index": 2,
+      "start": 61.85,
+      "end": 101.42
+    },
+    {
+      "index": 3,
+      "start": 101.42,
+      "end": 143.38
+    },
+    {
+      "index": 4,
+      "start": 143.38,
+      "end": 175.97
+    },
+    {
+      "index": 5,
+      "start": 175.97,
+      "end": 212.95
+    },
+    {
+      "index": 6,
+      "start": 212.95,
+      "end": 245.38
+    },
+    {
+      "index": 7,
+      "start": 245.38,
+      "end": 269.78
+    }
+  ]
+}

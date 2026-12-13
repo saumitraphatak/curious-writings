@@ -1,0 +1,77 @@
+{
+  "slug": "09-summer-2024",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "duration": 249.5,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 23.98
+    },
+    {
+      "index": 1,
+      "start": 23.98,
+      "end": 25.85
+    },
+    {
+      "index": 2,
+      "start": 25.85,
+      "end": 64.68
+    },
+    {
+      "index": 3,
+      "start": 64.68,
+      "end": 66.55
+    },
+    {
+      "index": 4,
+      "start": 66.55,
+      "end": 94.94
+    },
+    {
+      "index": 5,
+      "start": 94.94,
+      "end": 125.4
+    },
+    {
+      "index": 6,
+      "start": 125.4,
+      "end": 127.27
+    },
+    {
+      "index": 7,
+      "start": 127.27,
+      "end": 157.94
+    },
+    {
+      "index": 8,
+      "start": 157.94,
+      "end": 184.68
+    },
+    {
+      "index": 9,
+      "start": 184.68,
+      "end": 187.49
+    },
+    {
+      "index": 10,
+      "start": 187.49,
+      "end": 226.54
+    },
+    {
+      "index": 11,
+      "start": 226.54,
+      "end": 229.25
+    },
+    {
+      "index": 12,
+      "start": 229.25,
+      "end": 234.38
+    },
+    {
+      "index": 13,
+      "start": 234.38,
+      "end": 249.5
+    }
+  ]
+}

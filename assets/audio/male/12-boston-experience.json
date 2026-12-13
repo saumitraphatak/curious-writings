@@ -1,0 +1,97 @@
+{
+  "slug": "12-boston-experience",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "duration": 367.8,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 40.7
+    },
+    {
+      "index": 1,
+      "start": 40.7,
+      "end": 83.78
+    },
+    {
+      "index": 2,
+      "start": 83.78,
+      "end": 123.82
+    },
+    {
+      "index": 3,
+      "start": 123.82,
+      "end": 174.91
+    },
+    {
+      "index": 4,
+      "start": 174.91,
+      "end": 177.58
+    },
+    {
+      "index": 5,
+      "start": 177.58,
+      "end": 185.71
+    },
+    {
+      "index": 6,
+      "start": 185.71,
+      "end": 201.96
+    },
+    {
+      "index": 7,
+      "start": 201.96,
+      "end": 207.53
+    },
+    {
+      "index": 8,
+      "start": 207.53,
+      "end": 211.82
+    },
+    {
+      "index": 9,
+      "start": 211.82,
+      "end": 222.65
+    },
+    {
+      "index": 10,
+      "start": 222.65,
+      "end": 228.65
+    },
+    {
+      "index": 11,
+      "start": 228.65,
+      "end": 230.88
+    },
+    {
+      "index": 12,
+      "start": 230.88,
+      "end": 249.38
+    },
+    {
+      "index": 13,
+      "start": 249.38,
+      "end": 265.97
+    },
+    {
+      "index": 14,
+      "start": 265.97,
+      "end": 293.83
+    },
+    {
+      "index": 15,
+      "start": 293.83,
+      "end": 295.94
+    },
+    {
+      "index": 16,
+      "start": 295.94,
+      "end": 321.94
+    },
+    {
+      "index": 17,
+      "start": 321.94,
+      "end": 367.75
+    }
+  ]
+}

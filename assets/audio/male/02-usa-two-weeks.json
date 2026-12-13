@@ -1,0 +1,57 @@
+{
+  "slug": "02-usa-two-weeks",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "duration": 371.9,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 18.41
+    },
+    {
+      "index": 1,
+      "start": 18.41,
+      "end": 68.04
+    },
+    {
+      "index": 2,
+      "start": 68.04,
+      "end": 106.58
+    },
+    {
+      "index": 3,
+      "start": 106.58,
+      "end": 131.33
+    },
+    {
+      "index": 4,
+      "start": 131.33,
+      "end": 166.7
+    },
+    {
+      "index": 5,
+      "start": 166.7,
+      "end": 196.22
+    },
+    {
+      "index": 6,
+      "start": 196.22,
+      "end": 247.68
+    },
+    {
+      "index": 7,
+      "start": 247.68,
+      "end": 280.49
+    },
+    {
+      "index": 8,
+      "start": 280.49,
+      "end": 327.82
+    },
+    {
+      "index": 9,
+      "start": 327.82,
+      "end": 371.93
+    }
+  ]
+}

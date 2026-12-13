@@ -1,0 +1,72 @@
+{
+  "slug": "08-achievements",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "duration": 352.4,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 45.31
+    },
+    {
+      "index": 1,
+      "start": 45.31,
+      "end": 76.56
+    },
+    {
+      "index": 2,
+      "start": 76.56,
+      "end": 111.48
+    },
+    {
+      "index": 3,
+      "start": 111.48,
+      "end": 113.98
+    },
+    {
+      "index": 4,
+      "start": 113.98,
+      "end": 147.24
+    },
+    {
+      "index": 5,
+      "start": 147.24,
+      "end": 174.36
+    },
+    {
+      "index": 6,
+      "start": 174.36,
+      "end": 209.78
+    },
+    {
+      "index": 7,
+      "start": 209.78,
+      "end": 211.66
+    },
+    {
+      "index": 8,
+      "start": 211.66,
+      "end": 240.26
+    },
+    {
+      "index": 9,
+      "start": 240.26,
+      "end": 272.4
+    },
+    {
+      "index": 10,
+      "start": 272.4,
+      "end": 299.4
+    },
+    {
+      "index": 11,
+      "start": 299.4,
+      "end": 335.47
+    },
+    {
+      "index": 12,
+      "start": 335.47,
+      "end": 352.42
+    }
+  ]
+}

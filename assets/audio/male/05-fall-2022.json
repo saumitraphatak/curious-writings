@@ -1,0 +1,67 @@
+{
+  "slug": "05-fall-2022",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "duration": 438.5,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 45.82
+    },
+    {
+      "index": 1,
+      "start": 45.82,
+      "end": 85.44
+    },
+    {
+      "index": 2,
+      "start": 85.44,
+      "end": 150.77
+    },
+    {
+      "index": 3,
+      "start": 150.77,
+      "end": 192.55
+    },
+    {
+      "index": 4,
+      "start": 192.55,
+      "end": 228.86
+    },
+    {
+      "index": 5,
+      "start": 228.86,
+      "end": 268.49
+    },
+    {
+      "index": 6,
+      "start": 268.49,
+      "end": 315.12
+    },
+    {
+      "index": 7,
+      "start": 315.12,
+      "end": 328.37
+    },
+    {
+      "index": 8,
+      "start": 328.37,
+      "end": 330.72
+    },
+    {
+      "index": 9,
+      "start": 330.72,
+      "end": 375.36
+    },
+    {
+      "index": 10,
+      "start": 375.36,
+      "end": 403.08
+    },
+    {
+      "index": 11,
+      "start": 403.08,
+      "end": 438.46
+    }
+  ]
+}
