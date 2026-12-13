@@ -37,6 +37,10 @@
     var currentIdx = 0;
     var rate = getSavedRate();
     var isScrubbing = false;
+    var voiceMode = localStorage.getItem('cw-voice') === 'male' ? 'male' : 'female';
+    var manifestCache = {};
+    var audioWired = false;
+    var MANIFEST_URL = { female: 'assets/audio/book/manifest.json', male: 'assets/audio/book/male/manifest.json' };
 
     btn.addEventListener('click', function () {
       var willShow = container.hidden;
@@ -73,23 +77,44 @@
       ]
     };
 
+    function getManifest(mode) {
+      if (manifestCache[mode]) return Promise.resolve(manifestCache[mode]);
+      return fetch(MANIFEST_URL[mode]).then(function (r) {
+        if (!r.ok) throw new Error('no manifest');
+        return r.json();
+      }).then(function (d) { manifestCache[mode] = d; return d; });
+    }
     function loadManifest() {
       container.innerHTML = '<div class="bk-loading">Loading audiobook chapters…</div>';
-      fetch('assets/audio/book/manifest.json')
-        .then(function (r) {
-          if (!r.ok) throw new Error('Failed to load manifest');
-          return r.json();
+      getManifest(voiceMode)
+        .catch(function () {
+          if (voiceMode === 'male') { voiceMode = 'female'; localStorage.setItem('cw-voice', 'female'); }
+          return getManifest('female').catch(function () { return FALLBACK_MANIFEST; });
         })
         .then(function (data) {
           manifest = data;
           renderPlayer();
           restoreState();
-        })
-        .catch(function () {
-          manifest = FALLBACK_MANIFEST;
-          renderPlayer();
-          restoreState();
         });
+    }
+    function switchVoice(mode) {
+      if (mode === voiceMode) return;
+      var opts = container.querySelectorAll('.ls-voice-opt');
+      opts.forEach(function (o) { o.disabled = true; });
+      getManifest(mode).then(function (data) {
+        var idx = Math.min(currentIdx, data.chapters.length - 1);
+        var t = audio.currentTime || 0;
+        var wasPlaying = !audio.paused;
+        voiceMode = mode;
+        localStorage.setItem('cw-voice', mode);
+        manifest = data;
+        renderPlayer();
+        loadChapter(idx, t, wasPlaying);
+      }).catch(function () {
+        opts.forEach(function (o) { o.disabled = false; });
+        var titleEl = container.querySelector('.bk-chapter-title');
+        if (titleEl) titleEl.textContent = 'Male audiobook not generated yet';
+      });
     }
 
     function renderPlayer() {
@@ -115,6 +140,11 @@
           '<span class="ls-time bk-cur">0:00</span>' +
           '<input type="range" class="ls-range bk-range" min="0" max="100" step="0.1" value="0" aria-label="Chapter progress">' +
           '<span class="ls-time bk-dur">0:00</span>' +
+        '</div>' +
+        '<div class="ls-voices" role="group" aria-label="Narration voice">' +
+          '<span class="ls-voices-label">Voice</span>' +
+          '<button type="button" class="ls-voice-opt' + (voiceMode === 'female' ? ' active' : '') + '" data-voice="female">♀ Female</button>' +
+          '<button type="button" class="ls-voice-opt' + (voiceMode === 'male' ? ' active' : '') + '" data-voice="male">♂ Male</button>' +
         '</div>' +
         '<div class="bk-chapters" role="list" aria-label="Audiobook chapters"></div>';
 
@@ -172,6 +202,10 @@
         audio.playbackRate = rate;
       });
 
+      container.querySelectorAll('.ls-voice-opt').forEach(function (o) {
+        o.addEventListener('click', function () { switchVoice(o.getAttribute('data-voice')); });
+      });
+
       rangeEl.addEventListener('input', function () {
         isScrubbing = true;
         var val = parseFloat(rangeEl.value) || 0;
@@ -184,43 +218,50 @@
         isScrubbing = false;
       });
 
-      audio.addEventListener('play', function () {
-        playIcon.textContent = '⏸';
-        playBtn.setAttribute('aria-label', 'Pause audiobook');
-        container.classList.add('is-playing');
-      });
-      audio.addEventListener('pause', function () {
-        playIcon.textContent = '▶';
-        playBtn.setAttribute('aria-label', 'Play audiobook');
-        container.classList.remove('is-playing');
-      });
-      audio.addEventListener('loadedmetadata', function () {
-        if (audio.duration > 0) {
-          durEl.textContent = formatTime(audio.duration);
-          rangeEl.max = audio.duration;
-        }
-      });
-      audio.addEventListener('timeupdate', function () {
-        var dur = audio.duration || manifest.chapters[currentIdx].duration || 0;
-        var cur = audio.currentTime || 0;
-        if (!isScrubbing && dur > 0) {
-          rangeEl.max = dur;
-          rangeEl.value = cur;
-          rangeEl.style.setProperty('--ls-pct', Math.min(100, (cur / dur) * 100) + '%');
-        }
-        curEl.textContent = formatTime(cur);
-        if (dur > 0) durEl.textContent = formatTime(dur);
-        if (cur > 2) {
-          localStorage.setItem(STATE_KEY, JSON.stringify({ idx: currentIdx, time: Math.floor(cur) }));
-        }
-      });
-      audio.addEventListener('ended', function () {
-        if (currentIdx + 1 < manifest.chapters.length) {
-          loadChapter(currentIdx + 1, 0, true);
-        } else {
-          localStorage.removeItem(STATE_KEY);
-        }
-      });
+      if (!audioWired) {
+        audioWired = true;
+        audio.addEventListener('play', function () {
+          var pi = container.querySelector('.bk-play-icon'); if (pi) pi.textContent = '⏸';
+          var pb = container.querySelector('.bk-play-btn'); if (pb) pb.setAttribute('aria-label', 'Pause audiobook');
+          container.classList.add('is-playing');
+        });
+        audio.addEventListener('pause', function () {
+          var pi = container.querySelector('.bk-play-icon'); if (pi) pi.textContent = '▶';
+          var pb = container.querySelector('.bk-play-btn'); if (pb) pb.setAttribute('aria-label', 'Play audiobook');
+          container.classList.remove('is-playing');
+        });
+        audio.addEventListener('loadedmetadata', function () {
+          if (audio.duration > 0) {
+            var de = container.querySelector('.bk-dur'); if (de) de.textContent = formatTime(audio.duration);
+            var re = container.querySelector('.bk-range'); if (re) re.max = audio.duration;
+          }
+        });
+        audio.addEventListener('timeupdate', function () {
+          var ch = manifest.chapters[currentIdx];
+          var dur = audio.duration || (ch && ch.duration) || 0;
+          var cur = audio.currentTime || 0;
+          var re = container.querySelector('.bk-range');
+          var ce = container.querySelector('.bk-cur');
+          var de = container.querySelector('.bk-dur');
+          if (!isScrubbing && dur > 0 && re) {
+            re.max = dur;
+            re.value = cur;
+            re.style.setProperty('--ls-pct', Math.min(100, (cur / dur) * 100) + '%');
+          }
+          if (ce) ce.textContent = formatTime(cur);
+          if (dur > 0 && de) de.textContent = formatTime(dur);
+          if (cur > 2) {
+            localStorage.setItem(STATE_KEY, JSON.stringify({ idx: currentIdx, time: Math.floor(cur) }));
+          }
+        });
+        audio.addEventListener('ended', function () {
+          if (currentIdx + 1 < manifest.chapters.length) {
+            loadChapter(currentIdx + 1, 0, true);
+          } else {
+            localStorage.removeItem(STATE_KEY);
+          }
+        });
+      }
     }
 
     function togglePlay() {

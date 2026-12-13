@@ -1496,3 +1496,42 @@ img { max-width: 100%; display: block; }
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* ─── NARRATION VOICE SELECTOR (female / male) ─── */
+.ls-voices {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+}
+.ls-voices-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-right: 0.15rem;
+}
+.ls-voice-opt {
+  font-family: var(--ff-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-mid);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 0.32rem 0.85rem;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.ls-voice-opt:hover { border-color: var(--accent); color: var(--accent); }
+.ls-voice-opt.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+[data-theme="dark"] .ls-voice-opt.active { color: var(--bg); }
+.ls-voice-opt:disabled { opacity: 0.5; cursor: default; }
