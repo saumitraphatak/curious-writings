@@ -38,7 +38,7 @@
     var rate = getSavedRate();
     var isScrubbing = false;
     var savedVoice = localStorage.getItem('cw-voice');
-    var voiceMode = (savedVoice === 'male' || savedVoice === 'author') ? savedVoice : 'female';
+    var voiceMode = (savedVoice === 'male' || savedVoice === 'female') ? savedVoice : 'author';
     var manifestCache = {};
     var voiceAvailable = { male: null, author: null };
     var audioWired = false;

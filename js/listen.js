@@ -34,7 +34,7 @@
     var essayTitle = titleEl ? titleEl.textContent.trim() : 'Essay';
     var VOICE_KEY = 'cw-voice';
     var savedVoice = localStorage.getItem(VOICE_KEY);
-    var voiceMode = (savedVoice === 'male' || savedVoice === 'author') ? savedVoice : 'female';
+    var voiceMode = (savedVoice === 'male' || savedVoice === 'female') ? savedVoice : 'author';
     var SRC = {
       female: { mp3: '../assets/audio/' + slug + '.mp3',        cue: '../assets/audio/' + slug + '.json' },
       male:   { mp3: '../assets/audio/male/' + slug + '.mp3',   cue: '../assets/audio/male/' + slug + '.json' },
