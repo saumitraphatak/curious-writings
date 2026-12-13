@@ -1,0 +1,67 @@
+{
+  "slug": "05-fall-2022",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 402.6,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 42.95
+    },
+    {
+      "index": 1,
+      "start": 42.95,
+      "end": 80.3
+    },
+    {
+      "index": 2,
+      "start": 80.3,
+      "end": 138.45
+    },
+    {
+      "index": 3,
+      "start": 138.45,
+      "end": 176.43
+    },
+    {
+      "index": 4,
+      "start": 176.43,
+      "end": 209.29
+    },
+    {
+      "index": 5,
+      "start": 209.29,
+      "end": 244.48
+    },
+    {
+      "index": 6,
+      "start": 244.48,
+      "end": 288.78
+    },
+    {
+      "index": 7,
+      "start": 288.78,
+      "end": 300.93
+    },
+    {
+      "index": 8,
+      "start": 300.93,
+      "end": 303.54
+    },
+    {
+      "index": 9,
+      "start": 303.54,
+      "end": 342.96
+    },
+    {
+      "index": 10,
+      "start": 342.96,
+      "end": 367.99
+    },
+    {
+      "index": 11,
+      "start": 367.99,
+      "end": 402.6
+    }
+  ]
+}

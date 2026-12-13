@@ -1,0 +1,47 @@
+{
+  "slug": "10-ek-unhali-sahal",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 214.2,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 13.82
+    },
+    {
+      "index": 1,
+      "start": 13.82,
+      "end": 48.04
+    },
+    {
+      "index": 2,
+      "start": 48.04,
+      "end": 79.46
+    },
+    {
+      "index": 3,
+      "start": 79.46,
+      "end": 114.18
+    },
+    {
+      "index": 4,
+      "start": 114.18,
+      "end": 139.13
+    },
+    {
+      "index": 5,
+      "start": 139.13,
+      "end": 169.27
+    },
+    {
+      "index": 6,
+      "start": 169.27,
+      "end": 193.49
+    },
+    {
+      "index": 7,
+      "start": 193.49,
+      "end": 214.2
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "slug": "06-india-trip-2022",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 328.4,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 29.26
+    },
+    {
+      "index": 1,
+      "start": 29.26,
+      "end": 59.09
+    },
+    {
+      "index": 2,
+      "start": 59.09,
+      "end": 81.16
+    },
+    {
+      "index": 3,
+      "start": 81.16,
+      "end": 122.1
+    },
+    {
+      "index": 4,
+      "start": 122.1,
+      "end": 160.31
+    },
+    {
+      "index": 5,
+      "start": 160.31,
+      "end": 161.33
+    },
+    {
+      "index": 6,
+      "start": 161.33,
+      "end": 186.36
+    },
+    {
+      "index": 7,
+      "start": 186.36,
+      "end": 214.83
+    },
+    {
+      "index": 8,
+      "start": 214.83,
+      "end": 241.21
+    },
+    {
+      "index": 9,
+      "start": 241.21,
+      "end": 242.65
+    },
+    {
+      "index": 10,
+      "start": 242.65,
+      "end": 269.19
+    },
+    {
+      "index": 11,
+      "start": 269.19,
+      "end": 295.18
+    },
+    {
+      "index": 12,
+      "start": 295.18,
+      "end": 328.36
+    }
+  ]
+}

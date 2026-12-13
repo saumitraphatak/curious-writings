@@ -1,0 +1,72 @@
+{
+  "slug": "01-india-usa-travel",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 410.6,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 25.42
+    },
+    {
+      "index": 1,
+      "start": 25.42,
+      "end": 73.48
+    },
+    {
+      "index": 2,
+      "start": 73.48,
+      "end": 92.66
+    },
+    {
+      "index": 3,
+      "start": 92.66,
+      "end": 122.96
+    },
+    {
+      "index": 4,
+      "start": 122.96,
+      "end": 168.46
+    },
+    {
+      "index": 5,
+      "start": 168.46,
+      "end": 197.25
+    },
+    {
+      "index": 6,
+      "start": 197.25,
+      "end": 226.51
+    },
+    {
+      "index": 7,
+      "start": 226.51,
+      "end": 259.6
+    },
+    {
+      "index": 8,
+      "start": 259.6,
+      "end": 302.47
+    },
+    {
+      "index": 9,
+      "start": 302.47,
+      "end": 313.89
+    },
+    {
+      "index": 10,
+      "start": 313.89,
+      "end": 356.68
+    },
+    {
+      "index": 11,
+      "start": 356.68,
+      "end": 387.63
+    },
+    {
+      "index": 12,
+      "start": 387.63,
+      "end": 410.57
+    }
+  ]
+}

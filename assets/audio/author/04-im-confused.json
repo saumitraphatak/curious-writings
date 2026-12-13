@@ -1,0 +1,42 @@
+{
+  "slug": "04-im-confused",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 250.5,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 28.71
+    },
+    {
+      "index": 1,
+      "start": 28.71,
+      "end": 95.82
+    },
+    {
+      "index": 2,
+      "start": 95.82,
+      "end": 137.48
+    },
+    {
+      "index": 3,
+      "start": 137.48,
+      "end": 173.14
+    },
+    {
+      "index": 4,
+      "start": 173.14,
+      "end": 199.13
+    },
+    {
+      "index": 5,
+      "start": 199.13,
+      "end": 235.02
+    },
+    {
+      "index": 6,
+      "start": 235.02,
+      "end": 250.54
+    }
+  ]
+}

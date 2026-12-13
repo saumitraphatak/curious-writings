@@ -33,10 +33,12 @@
     var titleEl = header.querySelector('h1');
     var essayTitle = titleEl ? titleEl.textContent.trim() : 'Essay';
     var VOICE_KEY = 'cw-voice';
-    var voiceMode = localStorage.getItem(VOICE_KEY) === 'male' ? 'male' : 'female';
+    var savedVoice = localStorage.getItem(VOICE_KEY);
+    var voiceMode = (savedVoice === 'male' || savedVoice === 'author') ? savedVoice : 'female';
     var SRC = {
-      female: { mp3: '../assets/audio/' + slug + '.mp3',      cue: '../assets/audio/' + slug + '.json' },
-      male:   { mp3: '../assets/audio/male/' + slug + '.mp3', cue: '../assets/audio/male/' + slug + '.json' }
+      female: { mp3: '../assets/audio/' + slug + '.mp3',        cue: '../assets/audio/' + slug + '.json' },
+      male:   { mp3: '../assets/audio/male/' + slug + '.mp3',   cue: '../assets/audio/male/' + slug + '.json' },
+      author: { mp3: '../assets/audio/author/' + slug + '.mp3', cue: '../assets/audio/author/' + slug + '.json' }
     };
     var posKey = 'cw-pos-' + slug;
 
@@ -76,6 +78,7 @@
         '<span class="ls-voices-label">Voice</span>' +
         '<button type="button" class="ls-voice-opt' + (voiceMode === 'female' ? ' active' : '') + '" data-voice="female">♀ Female</button>' +
         '<button type="button" class="ls-voice-opt' + (voiceMode === 'male' ? ' active' : '') + '" data-voice="male">♂ Male</button>' +
+        '<button type="button" class="ls-voice-opt' + (voiceMode === 'author' ? ' active' : '') + '" data-voice="author">🎙 Saumitra-like</button>' +
       '</div>' +
       '<div class="ls-footer-row">' +
         '<label class="ls-follow-toggle">' +
@@ -354,11 +357,11 @@
     // Fallback to chunked Web Speech API if MP3 fails to load
     audio.addEventListener('error', function () {
       usingFallback = true;
-      statusEl.textContent = voiceMode === 'male' ? 'Male voice · device' : 'Browser voice fallback';
+      statusEl.textContent = voiceMode === 'author' ? 'Saumitra-like voice · fallback' : (voiceMode === 'male' ? 'Male voice · device' : 'Browser voice fallback');
       skipBackBtn.hidden = true;
       skipFwdBtn.hidden = true;
       card.querySelector('.ls-scrubber-row').hidden = true;
-      card.querySelector('.ls-hint').textContent = (voiceMode === 'male' ? 'Studio male voice not generated yet' : 'Studio voice unavailable') + ' — using device speech';
+      card.querySelector('.ls-hint').textContent = (voiceMode === 'author' ? 'Saumitra-like voice unavailable' : (voiceMode === 'male' ? 'Studio male voice not generated yet' : 'Studio voice unavailable')) + ' — using device speech';
     });
 
     var speechActive = false;

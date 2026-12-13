@@ -1,0 +1,57 @@
+{
+  "slug": "02-usa-two-weeks",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 349.3,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 17.74
+    },
+    {
+      "index": 1,
+      "start": 17.74,
+      "end": 62.59
+    },
+    {
+      "index": 2,
+      "start": 62.59,
+      "end": 98.4
+    },
+    {
+      "index": 3,
+      "start": 98.4,
+      "end": 123.19
+    },
+    {
+      "index": 4,
+      "start": 123.19,
+      "end": 156.06
+    },
+    {
+      "index": 5,
+      "start": 156.06,
+      "end": 184.37
+    },
+    {
+      "index": 6,
+      "start": 184.37,
+      "end": 234.19
+    },
+    {
+      "index": 7,
+      "start": 234.19,
+      "end": 266.34
+    },
+    {
+      "index": 8,
+      "start": 266.34,
+      "end": 309.92
+    },
+    {
+      "index": 9,
+      "start": 309.92,
+      "end": 349.26
+    }
+  ]
+}

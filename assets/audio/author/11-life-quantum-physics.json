@@ -1,0 +1,162 @@
+{
+  "slug": "11-life-quantum-physics",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 369.3,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 31.9
+    },
+    {
+      "index": 1,
+      "start": 31.9,
+      "end": 36.05
+    },
+    {
+      "index": 2,
+      "start": 36.05,
+      "end": 47.8
+    },
+    {
+      "index": 3,
+      "start": 47.8,
+      "end": 64.76
+    },
+    {
+      "index": 4,
+      "start": 64.76,
+      "end": 68.91
+    },
+    {
+      "index": 5,
+      "start": 68.91,
+      "end": 82.02
+    },
+    {
+      "index": 6,
+      "start": 82.02,
+      "end": 103.68
+    },
+    {
+      "index": 7,
+      "start": 103.68,
+      "end": 106.29
+    },
+    {
+      "index": 8,
+      "start": 106.29,
+      "end": 121.89
+    },
+    {
+      "index": 9,
+      "start": 121.89,
+      "end": 141.06
+    },
+    {
+      "index": 10,
+      "start": 141.06,
+      "end": 144.64
+    },
+    {
+      "index": 11,
+      "start": 144.64,
+      "end": 161.52
+    },
+    {
+      "index": 12,
+      "start": 161.52,
+      "end": 175.1
+    },
+    {
+      "index": 13,
+      "start": 175.1,
+      "end": 178.83
+    },
+    {
+      "index": 14,
+      "start": 178.83,
+      "end": 190.17
+    },
+    {
+      "index": 15,
+      "start": 190.17,
+      "end": 206.16
+    },
+    {
+      "index": 16,
+      "start": 206.16,
+      "end": 209.97
+    },
+    {
+      "index": 17,
+      "start": 209.97,
+      "end": 221.15
+    },
+    {
+      "index": 18,
+      "start": 221.15,
+      "end": 240.25
+    },
+    {
+      "index": 19,
+      "start": 240.25,
+      "end": 243.75
+    },
+    {
+      "index": 20,
+      "start": 243.75,
+      "end": 259.27
+    },
+    {
+      "index": 21,
+      "start": 259.27,
+      "end": 278.44
+    },
+    {
+      "index": 22,
+      "start": 278.44,
+      "end": 281.78
+    },
+    {
+      "index": 23,
+      "start": 281.78,
+      "end": 298.66
+    },
+    {
+      "index": 24,
+      "start": 298.66,
+      "end": 307.93
+    },
+    {
+      "index": 25,
+      "start": 307.93,
+      "end": 310.73
+    },
+    {
+      "index": 26,
+      "start": 310.73,
+      "end": 316.87
+    },
+    {
+      "index": 27,
+      "start": 316.87,
+      "end": 331.65
+    },
+    {
+      "index": 28,
+      "start": 331.65,
+      "end": 361.4
+    },
+    {
+      "index": 29,
+      "start": 361.4,
+      "end": 365.79
+    },
+    {
+      "index": 30,
+      "start": 365.79,
+      "end": 369.29
+    }
+  ]
+}

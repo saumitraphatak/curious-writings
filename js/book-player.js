@@ -37,11 +37,16 @@
     var currentIdx = 0;
     var rate = getSavedRate();
     var isScrubbing = false;
-    var voiceMode = localStorage.getItem('cw-voice') === 'male' ? 'male' : 'female';
+    var savedVoice = localStorage.getItem('cw-voice');
+    var voiceMode = (savedVoice === 'male' || savedVoice === 'author') ? savedVoice : 'female';
     var manifestCache = {};
-    var maleAvailable = null;
+    var voiceAvailable = { male: null, author: null };
     var audioWired = false;
-    var MANIFEST_URL = { female: 'assets/audio/book/manifest.json', male: 'assets/audio/book/male/manifest.json' };
+    var MANIFEST_URL = {
+      female: 'assets/audio/book/manifest.json',
+      male:   'assets/audio/book/male/manifest.json',
+      author: 'assets/audio/book/author/manifest.json'
+    };
 
     btn.addEventListener('click', function () {
       var willShow = container.hidden;
@@ -89,7 +94,7 @@
       container.innerHTML = '<div class="bk-loading">Loading audiobook chapters…</div>';
       getManifest(voiceMode)
         .catch(function () {
-          if (voiceMode === 'male') { voiceMode = 'female'; localStorage.setItem('cw-voice', 'female'); }
+          if (voiceMode !== 'female') { voiceMode = 'female'; localStorage.setItem('cw-voice', 'female'); }
           return getManifest('female').catch(function () { return FALLBACK_MANIFEST; });
         })
         .then(function (data) {
@@ -98,21 +103,21 @@
           restoreState();
         });
     }
-    function markMaleDisabled() {
-      var m = container.querySelector('.ls-voice-opt[data-voice="male"]');
-      if (m) { m.disabled = true; m.title = 'Studio male voice coming soon'; }
+    function markVoiceDisabled(mode) {
+      var m = container.querySelector('.ls-voice-opt[data-voice="' + mode + '"]');
+      if (m) { m.disabled = true; m.title = (mode === 'author' ? 'Saumitra-like voice' : 'Studio male voice') + ' coming soon'; }
     }
-    function checkMaleAvailability() {
-      if (!container.querySelector('.ls-voice-opt[data-voice="male"]')) return;
-      if (maleAvailable === true) return;
-      if (maleAvailable === false) { markMaleDisabled(); return; }
-      getManifest('male')
-        .then(function () { maleAvailable = true; })
-        .catch(function () { maleAvailable = false; markMaleDisabled(); });
+    function checkVoiceAvailability(mode) {
+      if (!container.querySelector('.ls-voice-opt[data-voice="' + mode + '"]')) return;
+      if (voiceAvailable[mode] === true) return;
+      if (voiceAvailable[mode] === false) { markVoiceDisabled(mode); return; }
+      getManifest(mode)
+        .then(function () { voiceAvailable[mode] = true; })
+        .catch(function () { voiceAvailable[mode] = false; markVoiceDisabled(mode); });
     }
     function switchVoice(mode) {
       if (mode === voiceMode) return;
-      if (mode === 'male' && maleAvailable === false) return;
+      if (mode !== 'female' && voiceAvailable[mode] === false) return;
       var opts = container.querySelectorAll('.ls-voice-opt');
       opts.forEach(function (o) { o.disabled = true; });
       getManifest(mode).then(function (data) {
@@ -125,9 +130,9 @@
         renderPlayer();
         loadChapter(idx, t, wasPlaying);
       }).catch(function () {
-        maleAvailable = false;
+        if (mode !== 'female') voiceAvailable[mode] = false;
         opts.forEach(function (o) { o.disabled = false; });
-        markMaleDisabled();
+        if (mode !== 'female') markVoiceDisabled(mode);
       });
     }
 
@@ -159,6 +164,7 @@
           '<span class="ls-voices-label">Voice</span>' +
           '<button type="button" class="ls-voice-opt' + (voiceMode === 'female' ? ' active' : '') + '" data-voice="female">♀ Female</button>' +
           '<button type="button" class="ls-voice-opt' + (voiceMode === 'male' ? ' active' : '') + '" data-voice="male">♂ Male</button>' +
+          '<button type="button" class="ls-voice-opt' + (voiceMode === 'author' ? ' active' : '') + '" data-voice="author">🎙 Saumitra-like</button>' +
         '</div>' +
         '<div class="bk-chapters" role="list" aria-label="Audiobook chapters"></div>';
 
@@ -179,7 +185,8 @@
       });
 
       wireEvents();
-      checkMaleAvailability();
+      checkVoiceAvailability('male');
+      checkVoiceAvailability('author');
     }
 
     function wireEvents() {

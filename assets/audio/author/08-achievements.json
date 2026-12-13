@@ -1,0 +1,72 @@
+{
+  "slug": "08-achievements",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 319.6,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 40.62
+    },
+    {
+      "index": 1,
+      "start": 40.62,
+      "end": 69.72
+    },
+    {
+      "index": 2,
+      "start": 69.72,
+      "end": 103.47
+    },
+    {
+      "index": 3,
+      "start": 103.47,
+      "end": 105.77
+    },
+    {
+      "index": 4,
+      "start": 105.77,
+      "end": 135.99
+    },
+    {
+      "index": 5,
+      "start": 135.99,
+      "end": 160.37
+    },
+    {
+      "index": 6,
+      "start": 160.37,
+      "end": 194.51
+    },
+    {
+      "index": 7,
+      "start": 194.51,
+      "end": 195.76
+    },
+    {
+      "index": 8,
+      "start": 195.76,
+      "end": 220.55
+    },
+    {
+      "index": 9,
+      "start": 220.55,
+      "end": 247.9
+    },
+    {
+      "index": 10,
+      "start": 247.9,
+      "end": 271.57
+    },
+    {
+      "index": 11,
+      "start": 271.57,
+      "end": 303.23
+    },
+    {
+      "index": 12,
+      "start": 303.23,
+      "end": 319.61
+    }
+  ]
+}

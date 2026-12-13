@@ -1,0 +1,120 @@
+{
+  "bookTitle": "The Distance Between Two Homes",
+  "author": "Saumitra S. Phatak",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "totalDuration": 4008.5,
+  "chapters": [
+    {
+      "index": 1,
+      "slug": "01-author-s-note",
+      "title": "Author's Note",
+      "src": "assets/audio/book/author/01-author-s-note.mp3",
+      "duration": 96.2
+    },
+    {
+      "index": 2,
+      "slug": "02-wuhuu-landed-in-usa",
+      "title": "1. Wuhuu, Landed in USA!",
+      "src": "assets/audio/book/author/02-wuhuu-landed-in-usa.mp3",
+      "duration": 320.0
+    },
+    {
+      "index": 3,
+      "slug": "03-back-to-survival-mode",
+      "title": "2. Back to Survival Mode",
+      "src": "assets/audio/book/author/03-back-to-survival-mode.mp3",
+      "duration": 233.6
+    },
+    {
+      "index": 4,
+      "slug": "04-too-much-of-myself",
+      "title": "3. Too Much of Myself",
+      "src": "assets/audio/book/author/04-too-much-of-myself.mp3",
+      "duration": 402.3
+    },
+    {
+      "index": 5,
+      "slug": "05-a-better-tomorrow-booked",
+      "title": "4. A Better Tomorrow, Booked",
+      "src": "assets/audio/book/author/05-a-better-tomorrow-booked.mp3",
+      "duration": 279.0
+    },
+    {
+      "index": 6,
+      "slug": "06-coherence-broken-again",
+      "title": "5. Coherence: Broken Again",
+      "src": "assets/audio/book/author/06-coherence-broken-again.mp3",
+      "duration": 292.4
+    },
+    {
+      "index": 7,
+      "slug": "07-the-atom-appeared",
+      "title": "6. The Atom Appeared!",
+      "src": "assets/audio/book/author/07-the-atom-appeared.mp3",
+      "duration": 293.1
+    },
+    {
+      "index": 8,
+      "slug": "08-which-one-is-home",
+      "title": "7. Which One Is Home?",
+      "src": "assets/audio/book/author/08-which-one-is-home.mp3",
+      "duration": 256.8
+    },
+    {
+      "index": 9,
+      "slug": "09-when-my-parents-entered-my-world",
+      "title": "8. When My Parents Entered My World",
+      "src": "assets/audio/book/author/09-when-my-parents-entered-my-world.mp3",
+      "duration": 318.1
+    },
+    {
+      "index": 10,
+      "slug": "10-who-says-achievements-need-to-be-big",
+      "title": "9. Who Says Achievements Need to Be Big?",
+      "src": "assets/audio/book/author/10-who-says-achievements-need-to-be-big.mp3",
+      "duration": 325.2
+    },
+    {
+      "index": 11,
+      "slug": "11-life-according-to-quantum-physics",
+      "title": "Life, According to Quantum Physics",
+      "src": "assets/audio/book/author/11-life-according-to-quantum-physics.mp3",
+      "duration": 298.7
+    },
+    {
+      "index": 12,
+      "slug": "12-the-lab-stays-we-don-t",
+      "title": "10. The Lab Stays. We Don't.",
+      "src": "assets/audio/book/author/12-the-lab-stays-we-don-t.mp3",
+      "duration": 193.1
+    },
+    {
+      "index": 13,
+      "slug": "13-boston-finally-a-job",
+      "title": "11. Boston! Finally, a Job",
+      "src": "assets/audio/book/author/13-boston-finally-a-job.mp3",
+      "duration": 290.0
+    },
+    {
+      "index": 14,
+      "slug": "14-change-is-the-only-constant",
+      "title": "12. Change Is the Only Constant",
+      "src": "assets/audio/book/author/14-change-is-the-only-constant.mp3",
+      "duration": 228.5
+    },
+    {
+      "index": 15,
+      "slug": "15-epilogue-the-latest-version",
+      "title": "Epilogue: The Latest Version",
+      "src": "assets/audio/book/author/15-epilogue-the-latest-version.mp3",
+      "duration": 145.0
+    },
+    {
+      "index": 16,
+      "slug": "16-about-the-author",
+      "title": "About the Author",
+      "src": "assets/audio/book/author/16-about-the-author.mp3",
+      "duration": 36.5
+    }
+  ]
+}

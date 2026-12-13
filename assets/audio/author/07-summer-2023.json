@@ -1,0 +1,82 @@
+{
+  "slug": "07-summer-2023",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 430.2,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 24.29
+    },
+    {
+      "index": 1,
+      "start": 24.29,
+      "end": 80.67
+    },
+    {
+      "index": 2,
+      "start": 80.67,
+      "end": 129.28
+    },
+    {
+      "index": 3,
+      "start": 129.28,
+      "end": 131.19
+    },
+    {
+      "index": 4,
+      "start": 131.19,
+      "end": 164.52
+    },
+    {
+      "index": 5,
+      "start": 164.52,
+      "end": 177.87
+    },
+    {
+      "index": 6,
+      "start": 177.87,
+      "end": 216.01
+    },
+    {
+      "index": 7,
+      "start": 216.01,
+      "end": 217.76
+    },
+    {
+      "index": 8,
+      "start": 217.76,
+      "end": 270.13
+    },
+    {
+      "index": 9,
+      "start": 270.13,
+      "end": 313.63
+    },
+    {
+      "index": 10,
+      "start": 313.63,
+      "end": 324.57
+    },
+    {
+      "index": 11,
+      "start": 324.57,
+      "end": 327.18
+    },
+    {
+      "index": 12,
+      "start": 327.18,
+      "end": 365.64
+    },
+    {
+      "index": 13,
+      "start": 365.64,
+      "end": 393.77
+    },
+    {
+      "index": 14,
+      "start": 393.77,
+      "end": 430.16
+    }
+  ]
+}

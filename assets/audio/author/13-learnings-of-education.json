@@ -1,0 +1,62 @@
+{
+  "slug": "13-learnings-of-education",
+  "voice": "Saumitra-like (ElevenLabs eleven_v4_turbo)",
+  "duration": 543.3,
+  "cues": [
+    {
+      "index": 0,
+      "start": 0.0,
+      "end": 42.21
+    },
+    {
+      "index": 1,
+      "start": 42.21,
+      "end": 77.64
+    },
+    {
+      "index": 2,
+      "start": 77.64,
+      "end": 142.58
+    },
+    {
+      "index": 3,
+      "start": 142.58,
+      "end": 187.85
+    },
+    {
+      "index": 4,
+      "start": 187.85,
+      "end": 233.82
+    },
+    {
+      "index": 5,
+      "start": 233.82,
+      "end": 288.68
+    },
+    {
+      "index": 6,
+      "start": 288.68,
+      "end": 337.14
+    },
+    {
+      "index": 7,
+      "start": 337.14,
+      "end": 405.45
+    },
+    {
+      "index": 8,
+      "start": 405.45,
+      "end": 460.88
+    },
+    {
+      "index": 9,
+      "start": 460.88,
+      "end": 488.46
+    },
+    {
+      "index": 10,
+      "start": 488.46,
+      "end": 543.32
+    }
+  ]
+}
