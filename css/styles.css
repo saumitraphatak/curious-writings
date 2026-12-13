@@ -1535,3 +1535,17 @@ img { max-width: 100%; display: block; }
 }
 [data-theme="dark"] .ls-voice-opt.active { color: var(--bg); }
 .ls-voice-opt:disabled { opacity: 0.5; cursor: default; }
+
+/* ── Article "Download PDF" link ── */
+.article-pdf-link { display: inline-block; margin-top: 0.6rem; font-family: var(--ff-sans); font-size: 0.8rem; font-weight: 600; color: var(--accent); text-decoration: none; letter-spacing: 0.02em; }
+.article-pdf-link:hover { text-decoration: underline; }
+
+/* ── Print / PDF: show only the essay, no site chrome ── */
+@media print {
+  .site-header, .site-footer, .article-back, .article-pdf-link, .no-print,
+  .ls-player, .ls-mini, .ls-btn, .progress-bar, .card-audio-hint, .article-footer { display: none !important; }
+  body { background: #fff !important; }
+  .article-page { padding: 0 !important; max-width: 100% !important; }
+  .article-body { font-size: 12pt; }
+  a { color: inherit; text-decoration: none; }
+}
