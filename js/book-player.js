@@ -1,3 +1,4 @@
+var safeStore = window.safeStore || (window.safeStore = (function () { try { var s = window.localStorage; s.getItem('x'); return s; } catch (e) { var m = {}; return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; } })());
 (function () {
   var SPEEDS = [0.85, 1, 1.15, 1.25, 1.5];
   var RATE_KEY = 'cw-audio-rate';
@@ -20,7 +21,7 @@
   }
 
   function getSavedRate() {
-    var r = parseFloat(localStorage.getItem(RATE_KEY));
+    var r = parseFloat(safeStore.getItem(RATE_KEY));
     return SPEEDS.indexOf(r) !== -1 ? r : 1;
   }
 
@@ -37,7 +38,7 @@
     var currentIdx = 0;
     var rate = getSavedRate();
     var isScrubbing = false;
-    var savedVoice = localStorage.getItem('cw-voice');
+    var savedVoice = safeStore.getItem('cw-voice');
     var voiceMode = (savedVoice === 'male' || savedVoice === 'female') ? savedVoice : 'author';
     var manifestCache = {};
     var voiceAvailable = { male: null, author: null };
@@ -94,7 +95,7 @@
       container.innerHTML = '<div class="bk-loading">Loading audiobook chapters…</div>';
       getManifest(voiceMode)
         .catch(function () {
-          if (voiceMode !== 'female') { voiceMode = 'female'; localStorage.setItem('cw-voice', 'female'); }
+          if (voiceMode !== 'female') { voiceMode = 'female'; safeStore.setItem('cw-voice', 'female'); }
           return getManifest('female').catch(function () { return FALLBACK_MANIFEST; });
         })
         .then(function (data) {
@@ -125,7 +126,7 @@
         var t = audio.currentTime || 0;
         var wasPlaying = !audio.paused;
         voiceMode = mode;
-        localStorage.setItem('cw-voice', mode);
+        safeStore.setItem('cw-voice', mode);
         manifest = data;
         renderPlayer();
         loadChapter(idx, t, wasPlaying);
@@ -219,7 +220,7 @@
       speedBtn.addEventListener('click', function () {
         var idx = SPEEDS.indexOf(rate);
         rate = SPEEDS[(idx + 1) % SPEEDS.length];
-        localStorage.setItem(RATE_KEY, String(rate));
+        safeStore.setItem(RATE_KEY, String(rate));
         speedBtn.textContent = rate + '×';
         audio.playbackRate = rate;
       });
@@ -273,14 +274,14 @@
           if (ce) ce.textContent = formatTime(cur);
           if (dur > 0 && de) de.textContent = formatTime(dur);
           if (cur > 2) {
-            localStorage.setItem(STATE_KEY, JSON.stringify({ idx: currentIdx, time: Math.floor(cur) }));
+            safeStore.setItem(STATE_KEY, JSON.stringify({ idx: currentIdx, time: Math.floor(cur) }));
           }
         });
         audio.addEventListener('ended', function () {
           if (currentIdx + 1 < manifest.chapters.length) {
             loadChapter(currentIdx + 1, 0, true);
           } else {
-            localStorage.removeItem(STATE_KEY);
+            safeStore.removeItem(STATE_KEY);
           }
         });
       }
@@ -335,7 +336,7 @@
 
     function restoreState() {
       var saved = null;
-      try { saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null'); } catch (e) {}
+      try { saved = JSON.parse(safeStore.getItem(STATE_KEY) || 'null'); } catch (e) {}
       if (saved && typeof saved.idx === 'number' && manifest.chapters[saved.idx]) {
         loadChapter(saved.idx, saved.time || 0, false);
       } else {

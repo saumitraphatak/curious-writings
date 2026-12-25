@@ -1,3 +1,4 @@
+var safeStore = window.safeStore || (window.safeStore = (function () { try { var s = window.localStorage; s.getItem('x'); return s; } catch (e) { var m = {}; return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; } })());
 (function () {
   var SPEEDS = [0.85, 1, 1.15, 1.25, 1.5];
   var RATE_KEY = 'cw-audio-rate';
@@ -17,7 +18,7 @@
   }
 
   function getSavedRate() {
-    var r = parseFloat(localStorage.getItem(RATE_KEY));
+    var r = parseFloat(safeStore.getItem(RATE_KEY));
     return SPEEDS.indexOf(r) !== -1 ? r : 1;
   }
 
@@ -33,7 +34,7 @@
     var titleEl = header.querySelector('h1');
     var essayTitle = titleEl ? titleEl.textContent.trim() : 'Essay';
     var VOICE_KEY = 'cw-voice';
-    var savedVoice = localStorage.getItem(VOICE_KEY);
+    var savedVoice = safeStore.getItem(VOICE_KEY);
     var voiceMode = (savedVoice === 'male' || savedVoice === 'female') ? savedVoice : 'author';
     var SRC = {
       female: { mp3: '../assets/audio/' + slug + '.mp3',        cue: '../assets/audio/' + slug + '.json' },
@@ -156,7 +157,7 @@
     function cycleSpeed() {
       var idx = SPEEDS.indexOf(rate);
       rate = SPEEDS[(idx + 1) % SPEEDS.length];
-      localStorage.setItem(RATE_KEY, String(rate));
+      safeStore.setItem(RATE_KEY, String(rate));
       updateSpeedUI();
     }
 
@@ -330,7 +331,7 @@
 
     // Audio events
     audio.addEventListener('loadedmetadata', function () {
-      var saved = parseFloat(localStorage.getItem(posKey));
+      var saved = parseFloat(safeStore.getItem(posKey));
       if (isFinite(saved) && saved > 3 && saved < audio.duration - 5) {
         audio.currentTime = saved;
         statusEl.textContent = 'Resume from ' + formatTime(saved);
@@ -344,11 +345,11 @@
       updateProgressUI();
       updateHighlight(audio.currentTime);
       if (audio.currentTime > 2) {
-        localStorage.setItem(posKey, String(Math.floor(audio.currentTime)));
+        safeStore.setItem(posKey, String(Math.floor(audio.currentTime)));
       }
     });
     audio.addEventListener('ended', function () {
-      localStorage.removeItem(posKey);
+      safeStore.removeItem(posKey);
       clearHighlight();
       setPlayingUI(false);
       statusEl.textContent = 'Finished · Listen again';
@@ -451,7 +452,7 @@
       speechActive = false; speechIdx = 0; usingFallback = false;
       clearHighlight();
       voiceMode = mode;
-      localStorage.setItem(VOICE_KEY, mode);
+      safeStore.setItem(VOICE_KEY, mode);
       voiceOpts.forEach(function (o) { o.classList.toggle('active', o.getAttribute('data-voice') === mode); });
       skipBackBtn.hidden = false;
       skipFwdBtn.hidden = false;

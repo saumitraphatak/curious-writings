@@ -465,9 +465,10 @@
 </footer>
 
 <script>
+var safeStore = window.safeStore || (window.safeStore = (function () { try { var s = window.localStorage; s.getItem('x'); return s; } catch (e) { var m = {}; return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; } })());
 // ─── DARK MODE ───
 (function() {
-  const saved = localStorage.getItem('cw-theme');
+  const saved = safeStore.getItem('cw-theme');
   if (saved === 'dark') document.documentElement.dataset.theme = 'dark';
 })();
 
@@ -477,7 +478,7 @@ toggleBtn.addEventListener('click', () => {
   const isDark = document.documentElement.dataset.theme === 'dark';
   document.documentElement.dataset.theme = isDark ? '' : 'dark';
   toggleBtn.textContent = isDark ? '☀' : '☾';
-  localStorage.setItem('cw-theme', isDark ? '' : 'dark');
+  safeStore.setItem('cw-theme', isDark ? '' : 'dark');
 });
 
 // ─── PROGRESS BAR FALLBACK (for browsers without scroll-timeline) ───
