@@ -273,3 +273,10 @@ behind `origin/main` and has local diffs in `css/styles.css` and
 `curious-writings.html` that were never pushed. Treat `/Users/curious/curious-writings`
 as the canonical working copy; if you edit the other clone, pull/diff
 carefully before pushing to avoid clobbering changes made here.
+
+## Phone app (installable web app)
+
+- `manifest.webmanifest`, `sw.js`, `js/pwa.js`, `app.html` and `assets/app/*` make the site installable on phones and readable offline. No app store involved.
+- `sw.js`: pages/CSS/JS network-first with offline fallback; images and Google Fonts cache-first; mp3 and PDF are not intercepted. On install it saves every page in `sitemap.xml` (plus the scripts/stylesheets those pages use), so keep the sitemap current when adding essays.
+- Bump `VERSION` in `sw.js` after big changes so installed copies re-download.
+- Pages carry the app tags between `<!-- pwa -->` and `<!-- /pwa -->`; add the same block to new articles.

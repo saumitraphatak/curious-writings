@@ -1,0 +1,62 @@
+{
+  "id": "./curious-writings.html",
+  "name": "Curious Writings — Saumitra Phatak",
+  "short_name": "Curious Writings",
+  "description": "Personal essays and The Distance Between Two Homes, a memoir by Saumitra Phatak. Readable offline.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./curious-writings.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FAFAF7",
+  "theme_color": "#FAFAF7",
+  "categories": [
+    "books",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "assets/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "All essays",
+      "url": "./curious-writings.html#timeline",
+      "icons": [
+        {
+          "src": "assets/app/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "The book",
+      "url": "./curious-writings.html#book",
+      "icons": [
+        {
+          "src": "assets/app/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) — GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PCC7Y30VRK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PCC7Y30VRK');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get the app | Curious Writings</title>
+  <meta name="description" content="Install Curious Writings on your phone: Every essay and the memoir on your home screen, readable even with no signal. Free, no app store needed.">
+  <meta name="author" content="Saumitra Phatak">
+  <link rel="canonical" href="https://saumitraphatak.github.io/curious-writings/app.html">
+  <!-- pwa -->
+  <meta name="theme-color" content="#FAFAF7">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/app/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Curious Writings">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="js/pwa.js" defer></script>
+  <!-- /pwa -->
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .app-page { --a: var(--accent); --card: var(--surface); --line: var(--border); --ink: var(--text); --soft: var(--text-mid); --ok: var(--c-travel); --kbd: var(--bg);
+      max-width: 760px; margin: 0 auto; padding: clamp(40px, 7vw, 80px) clamp(20px, 5vw, 48px) clamp(56px, 8vw, 96px); color: var(--ink); font-family: var(--ff-sans); }
+    .app-page [hidden] { display: none !important; }
+    .app-hero { display: flex; gap: 22px; align-items: center; }
+    .app-hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 28px rgba(0,0,0,.18); flex: none; }
+    .app-hero h1 { margin: 0; font: 600 clamp(34px, 6vw, 52px)/1.08 var(--ff-serif); color: var(--ink); }
+    .app-hero p { margin: 8px 0 0; color: var(--soft); font: 400 18px/1.55 var(--ff-serif); }
+    .app-card { margin-top: 22px; padding: 22px clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .app-card h2 { margin: 0 0 10px; font: 700 12.5px/1.2 var(--ff-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--a); }
+    .app-card ol, .app-card ul { margin: 0; padding-left: 1.25em; font: 400 17px/1.7 var(--ff-serif); }
+    .app-card p { margin: 0; font: 400 17px/1.65 var(--ff-serif); }
+    .app-card li + li { margin-top: 4px; }
+    .app-install { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 14px 24px; border: 0; border-radius: 999px; background: var(--a); color: #fff; font: 600 16px/1 var(--ff-sans); cursor: pointer; }
+    .app-install:hover, .app-install:focus-visible { filter: brightness(.9); outline: 0; }
+    .app-done { border-color: var(--ok); } .app-done h2 { color: var(--ok); }
+    .app-key { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); border-radius: 5px; background: var(--kbd); font: 500 14px/1.5 var(--ff-sans); }
+    .app-note { margin-top: 22px; color: var(--soft); font: 400 14px/1.6 var(--ff-sans); }
+    @media (max-width: 560px) { .app-hero { flex-direction: column; align-items: flex-start; gap: 16px; } .app-hero img { width: 76px; height: 76px; border-radius: 18px; } }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="inner">
+    <a href="curious-writings.html" class="site-logo">Curious <span>Writings</span></a>
+    <nav class="site-nav"><a href="curious-writings.html">← All Essays</a></nav>
+  </div>
+</header>
+  <main class="app-page">
+    <section class="app-hero">
+      <img src="assets/app/icon-192.png" alt="" width="96" height="96">
+      <div>
+        <h1>Curious Writings on your phone</h1>
+        <p>Every essay and the memoir on your home screen, readable even with no signal. Free, and no app store needed.</p>
+      </div>
+    </section>
+
+    <button class="app-install" type="button" data-pwa-install hidden>📲 Install Curious Writings</button>
+
+    <section class="app-card app-done" data-pwa-installed hidden>
+      <h2>You're in the app</h2>
+      <p>Curious Writings is installed on this device. Essays you have opened are saved here and keep working offline.</p>
+    </section>
+
+    <section class="app-card" data-pwa-ios hidden>
+      <h2>On iPhone or iPad</h2>
+      <ol>
+        <li>Open this page in <strong>Safari</strong>.</li>
+        <li>Tap the <span class="app-key">Share</span> button (the square with an arrow).</li>
+        <li>Scroll down and tap <span class="app-key">Add to Home Screen</span>, then <span class="app-key">Add</span>.</li>
+      </ol>
+    </section>
+
+    <section class="app-card" data-pwa-android hidden>
+      <h2>On Android</h2>
+      <ol>
+        <li>Open this page in <strong>Chrome</strong>.</li>
+        <li>Tap the <span class="app-key">⋮</span> menu at the top right.</li>
+        <li>Tap <span class="app-key">Install app</span> (or <span class="app-key">Add to Home screen</span>).</li>
+      </ol>
+    </section>
+
+    <section class="app-card" data-pwa-desktop hidden>
+      <h2>On your phone</h2>
+      <p>Open <strong>saumitraphatak.github.io/curious-writings/app.html</strong> on your phone and follow the steps there. On a computer, Chrome and Edge show an install icon at the right end of the address bar.</p>
+    </section>
+
+    <section class="app-card">
+      <h2>What you get</h2>
+      <ul>
+        <li>All 13 essays and the home page, saved for offline reading.</li>
+        <li>Opens full-screen from your home screen, like any other app.</li>
+        <li>New essays show up the next time you open it online.</li>
+        <li>Narrated audio and PDF downloads work when you're online.</li>
+      </ul>
+    </section>
+
+    <p class="app-note">Curious Writings is a web app: it installs straight from the browser and takes very little space. To remove it, press and hold its icon and choose Remove.</p>
+  </main>
+<footer class="site-footer">
+  <p>Built by <strong>Saumitra Phatak</strong> · <a href="curious-writings.html">All essays</a> · <a href="curious-writings.html#book">The book</a></p>
+</footer>
+</body>
+</html>
