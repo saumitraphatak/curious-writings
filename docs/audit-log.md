@@ -5835,3 +5835,572 @@ unless noted):**
 most overdue slot), formatting (last done 12-10, same day as typos),
 technical hygiene (last done 12-12), stale content (last done 12-12,
 same day).
+
+## 2026-12-16 — Typos pass
+
+Fired by the daily scheduled task (trig_01BqD1HKx8E6k6n5YcfTGupE), scheduled
+for 2026-12-15 13:30 UTC, actually ran 2026-12-16 02:05 UTC. No entry exists
+for 12-14 or 12-15 in this log — the scheduled task apparently didn't fire
+(or produced no run) on those two days; nothing to reconcile, just noting
+the gap. Oriented via `CLAUDE.md`/`README.md` and this log's tail. Connected
+folder was `/Users/curious/curious-writings` (the canonical clone), not the
+`Documents/GitHub` path the task prompt names — same known, non-new mismatch
+as every recent entry.
+
+**Notable change since the last entry (12-13):** `GIT_OPTIONAL_LOCKS=0 git
+status` now shows a **clean working tree** — the twelve files that were
+locally-modified and off-limits in every entry since early December
+(`CLAUDE.md`, articles #01–#09, `llms-full.txt`, this log) are no longer
+modified. `git log` shows Saumitra made his own commits directly on
+12-13 (narration-voice default, `.gitignore`, Google Analytics 4 across all
+pages) — those uncommitted local fixes from this log's past passes appear
+to have been superseded/reset rather than individually committed, since the
+new commits' content (GA4, narration default) doesn't match what this log
+had pending (meta-description padding, `llms-full.txt` page-count, etc.).
+Not a problem to fix, just documenting it since it changes what's safe to
+touch going forward — effectively everything is back in play. Per the 12-13
+entry's rotation note, typos was the most-overdue slot (last done 12-10),
+so that's this run's focus.
+
+**Important finding — stray git lock files:** `.git/HEAD.lock` and
+`.git/objects/maintenance.lock` both exist, both 0 bytes, both timestamped
+2026-12-13 22:23:44 UTC — the exact same second as the last commit ("Add
+Google Analytics 4", `4782023`). They've been sitting for ~2.5 days since.
+This is precisely the stranded-lock scenario flagged as a known risk in
+this task's standing instructions (it happened before on a sibling site).
+`git status`/`git log`/`git branch` all still work fine with these present,
+but a lock like this can make a future `git commit`, `git pull`, or `git
+merge` fail with "Unable to create '.git/HEAD.lock': File exists" — this
+sandbox has no permission to delete files, so **these need to be manually
+deleted by Saumitra** (`rm .git/HEAD.lock .git/objects/maintenance.lock`
+from a normal terminal on his Mac) before they cause a failed git operation.
+Flagging prominently — see summary below too.
+
+**Checked (typos):**
+- Fresh Python regex sweep (new script, not reused) across all 13
+  `articles/*.html`, `index.html`, `curious-writings.html`, `README.md`,
+  `CLAUDE.md`, `PROJECT_CONTEXT.md`, `llms.txt`, `llms-full.txt`,
+  `sitemap.xml`, `robots.txt`, and the memoir `.tex` source, covering ~45
+  common misspelling patterns and doubled-word detection. Two "doubled
+  word" hits, both false positives: single repeated Devanagari characters
+  in essay #10's Marathi text (`प प`, `त त`) caught by a `\w+` regex that
+  doesn't handle the script correctly — read the actual lines, not real
+  duplication.
+- Manually re-read, in full, the article bodies of essays #01–#06 (not
+  covered by the 12-10 pass's manual read, which did #11–#13) — no genuine
+  typos, misspellings, or doubled words found. Confirmed several
+  already-flagged (non-mechanical) items are still present as written:
+  essay #01's "took off the airport," "massive junk of thoughts," and
+  "thepleys"; essay #03's "Pursuit of Happiness" vs. the film's actual
+  "Happyness." None touched — same reasoning as every prior pass (filling
+  gaps or correcting phrasing is an interpretive edit, not a mechanical
+  typo fix).
+- Re-read `CLAUDE.md` in full: the "Design Notes" staleness flagged on
+  12-10 (missing dark mode, book section, timeline, etc.) is **already
+  fixed** — the current file correctly describes all of these. Good,
+  no action needed. The "Physics PhD candidate" bio line is still present
+  and still open (needs Saumitra's own preferred wording, per prior passes).
+- `aspell`/`hunspell`/`ispell` still unavailable; `pip install
+  pyspellchecker` still blocked by this device's network allow-list
+  (proxy 403). Regex + manual reading remains the only available method.
+
+**Fixed:** nothing — no misspellings or mechanical typos found. Eighth
+consecutive clean typo pass (10-27, 11-05, 11-13, 11-18, 11-25, 12-05,
+12-10, 12-16).
+
+**Verified:** `GIT_OPTIONAL_LOCKS=0 git status --porcelain` after this run
+shows only this log entry as a change — nothing else touched. No
+`.git/index.lock` (the specific file this task's instructions warn about),
+but see the `HEAD.lock`/`maintenance.lock` finding above.
+
+**Open questions / suggestions for Saumitra:**
+- **New, worth doing soon:** delete the stranded `.git/HEAD.lock` and
+  `.git/objects/maintenance.lock` files (see above) before your next
+  commit/pull/merge — low effort, but could otherwise produce a confusing
+  git error.
+- The second local clone at `/Users/curious/Documents/GitHub/curious-writings`
+  — still unreconciled.
+- The `@curious_poem` Instagram link in the site footer — still
+  unverifiable by automated tooling, not confirmed broken.
+- The "Physics PhD candidate" bio wording (homepage footer, `CLAUDE.md`,
+  `llms.txt`) — still open; your own `curious96.com` already says
+  "recently completed," so this site's wording is lagging it.
+- No favicon on the site — still open, low priority.
+- Essay #07's likely dropped word ("there are who are returning," line 67)
+  — still open, needs your own wording.
+- The "thepleys"/"theplas" spelling question, essay #03's "Pursuit of
+  Happiness" vs. "Happyness," essay #01's "took off the airport" and
+  "massive junk of thoughts" phrasings, the homepage "license" vs. essay
+  #08's "licence" — all still open, none mechanical.
+- Essay #06's title year (2022) vs. its "Jan 2023" publish-date byline —
+  still open.
+- Essay #11's card category-tag text ("Science & Philosophy") vs. its
+  single `data-category="science"` — low-priority cosmetic, carried
+  forward.
+- `sitemap.xml` has no `<lastmod>` dates on any entry — carried forward.
+- The memoir's narration consistently uses British spellings while the
+  website essays mix American and British spellings inconsistently —
+  carried forward.
+- `docs/audit-note-2026-09-19.md` and `docs/audit-note-2026-09-22.md` are
+  still fully folded into this log — safe to delete manually.
+- This log file itself is now quite large (~340KB) — worth considering an
+  archive/rotation scheme (e.g. splitting by quarter) at some point so it
+  stays easy to skim; not urgent.
+
+**Not done this pass (next rotation):** formatting (last done 12-10,
+now the most overdue slot), technical hygiene (last done 12-12), stale
+content (last done 12-12, same day), links (last done 12-13).
+
+## 2026-12-19 — Formatting/rendering consistency pass
+
+Fired by the daily scheduled task (trig_01BqD1HKx8E6k6n5YcfTGupE), scheduled
+for 2026-12-19 13:30 UTC. No entries exist for 12-17 or 12-18 — same gap
+pattern as before (12-14/12-15), task apparently didn't fire or produced no
+run; nothing to reconcile. Oriented via `CLAUDE.md`/`README.md` and this
+log's tail. Connected folder was `/Users/curious/curious-writings` (the
+canonical clone), not the `Documents/GitHub` path the task prompt names —
+same known, non-new mismatch as every recent entry.
+
+`GIT_OPTIONAL_LOCKS=0 git status` showed only `docs/audit-log.md` locally
+modified (this log's own pending entries, which this task never commits —
+expected, not a mid-edit file to avoid). No new commits since 12-16 (HEAD
+still `4782023`, "Add Google Analytics 4"). The stray `.git/HEAD.lock` and
+`.git/objects/maintenance.lock` flagged on 12-16 are **still present**,
+same 0-byte, same 2026-12-13 22:23:44 UTC timestamp — still need manual
+deletion by Saumitra; re-flagging below.
+
+Per the 12-16 entry's rotation note, formatting was the most-overdue slot
+(last done 12-10), so that's this run's focus.
+
+**Checked (formatting/rendering consistency):**
+- All 13 `articles/*.html`: `<!DOCTYPE html>` present once each; `<title>`,
+  canonical URL, and `category-tag cat-*` class all match the essay's actual
+  filename/category per `CLAUDE.md`'s table — no mismatches.
+- HTML tag balance (`div`, `p`, `a`, `span`, `article`, `header`, `footer`,
+  `main`, `h1`, `h2`, `section`, `ul`, `li`, `nav`, `strong`, `em`) checked
+  via regex open/close counts across all 13 articles plus `curious-writings.html`
+  and `index.html` — all balanced, no mismatches.
+- Footer prev/next navigation chain verified link-by-link across all 13
+  essays: each `← Previous essay` / `Next: ... →` pair points to the correct
+  adjacent file in sequence; essay #01 correctly has `← All essays` instead
+  of a previous link, essay #13 correctly has `← All essays` instead of a
+  next link — matches the documented edge-case behavior exactly.
+- Homepage card grid (`curious-writings.html`): all 13 `article-card`
+  elements present, each `data-category` matches its `category-tag cat-*`
+  class and its `card-num`/`href`, in order #01–#13 — matches `CLAUDE.md`'s
+  table exactly. Filter button `data-filter` values match the 7 category
+  keys exactly.
+- CSS class coverage: every class referenced in the templates above
+  (`cat-journey`, `cat-phd`, `cat-travel`, `cat-philosophy`, `cat-growth`,
+  `cat-science`, `cat-marathi`, `article-page`, `article-page-header`,
+  `article-body`, `article-footer`, `card-footer`, `card-meta`,
+  `category-tag`, `read-time`, `card-num`, `featured`, `reveal`) has a
+  corresponding rule in `css/styles.css` — no orphaned/undefined classes.
+- `css/styles.css` and `js/listen.js` brace/paren balance checked
+  programmatically — both balanced (294/294 braces in CSS; 100/100 braces,
+  341/341 parens in JS) — no obvious syntax breakage.
+- Two apparent anomalies from an automated `<h1>`/`article-divider` count
+  turned out to be false positives on inspection: essay #10's `<h1
+  class="devanagari">` (regex missed the class attribute — tag is fine)
+  and essay #11's second `<hr class="article-divider">` (a deliberate
+  in-body section break before the closing reflection, not a duplicate
+  header — left alone).
+- Recently-added features checked for consistency across all 13 essays:
+  `⬇ Download PDF` links all point to the correct matching PDF filename;
+  Siyahi cross-link present in every essay footer (1 each); Google
+  Analytics (G-PCC7Y30VRK) present on `curious-writings.html` and all 13
+  article pages — **absent from `index.html`** (see note below, not fixed).
+- Homepage hero essay count (`<strong>13</strong>`) matches the actual
+  essay count. `sitemap.xml`, `llms.txt`, `llms-full.txt` all list exactly
+  13 essay URLs each, matching the article filenames — no stale/missing
+  entries (lastmod-dates gap from earlier passes still open, unrelated to
+  this check).
+- Homepage `#timeline` (5 essays) and `#start-here` (4 essays) sections are
+  deliberately curated subsets, not exhaustive lists — all referenced files
+  exist; nothing broken.
+- Site-wide chrome (`site-header`, `site-footer`, `site-nav`) present
+  exactly once on every article page — no duplicates or omissions.
+
+**Fixed:** nothing — no formatting/rendering inconsistencies found. The
+site's structure held up cleanly across every file checked.
+
+**Verified:** `GIT_OPTIONAL_LOCKS=0 git status --porcelain` after this run
+shows only this log entry as a change.
+
+**Open questions / suggestions for Saumitra:**
+- **Still open, flagged again:** the stranded `.git/HEAD.lock` and
+  `.git/objects/maintenance.lock` files from 12-13 are still sitting there
+  3 days later — delete with `rm .git/HEAD.lock .git/objects/maintenance.lock`
+  from a normal terminal before your next commit/pull/merge.
+- **New, minor, not fixed (judgment call, not mechanical):** `index.html`
+  (the instant meta-refresh redirect to `curious-writings.html`) has no
+  Google Analytics snippet, unlike every other page. Given it's a 0-second
+  redirect with an empty body, GA likely wouldn't have time to fire anyway
+  — flagging rather than adding, since "all pages" in the commit message is
+  ambiguous about whether this bare redirect shell was meant to count.
+- Essay #11's card/page label "Science & Philosophy" vs. its plain
+  `data-category="science"` (filter button just says "Science") — still
+  open, still looks like an intentional broader label rather than a bug;
+  carried forward as low-priority cosmetic, same as every prior pass.
+- All items carried forward unchanged from 12-16 (none mechanical, all
+  need Saumitra's own input): second local clone at
+  `/Users/curious/Documents/GitHub/curious-writings` unreconciled; the
+  `@curious_poem` Instagram footer link unverifiable by automated tooling;
+  "Physics PhD candidate" bio wording (lagging `curious96.com`'s "recently
+  completed"); no favicon; essay #07 line 67 likely dropped word; the
+  "thepleys"/"theplas", "Pursuit of Happiness"/"Happyness",  "took off the
+  airport"/"massive junk of thoughts" phrasings; "license" vs. "licence"
+  spelling; essay #06's title year (2022) vs. "Jan 2023" byline;
+  `sitemap.xml` missing `<lastmod>` on all entries; memoir's British
+  spelling vs. essays' inconsistent American/British mix;
+  `docs/audit-note-2026-09-19.md` / `-09-22.md` fully folded in and safe to
+  delete manually; this log's size (~345KB now) worth an archive/rotation
+  scheme eventually.
+
+**Not done this pass (next rotation):** technical hygiene (last done
+12-12, now the most overdue slot), stale content (last done 12-12, same
+day), links (last done 12-13), typos (last done 12-16).
+
+## 2026-12-22 — Technical hygiene pass
+
+Fired by the daily scheduled task (trig_01BqD1HKx8E6k6n5YcfTGupE), scheduled
+for 2026-12-22 13:30 UTC. No entries exist for 12-20 or 12-21 — same gap
+pattern as 12-14/12-15 and 12-17/12-18 (task apparently didn't fire or
+produced no run); nothing to reconcile. Oriented via `CLAUDE.md`/`README.md`
+and this log's tail. Connected folder was `/Users/curious/curious-writings`
+(the canonical clone), not the `Documents/GitHub` path the task prompt
+names — same known, non-new mismatch as every recent entry.
+
+`GIT_OPTIONAL_LOCKS=0 git status` showed only `docs/audit-log.md` locally
+modified (this log's own pending entries, as usual — not a mid-edit file to
+avoid). No new commits since 12-16 (HEAD still `4782023`, "Add Google
+Analytics 4"). The stray `.git/HEAD.lock` and `.git/objects/maintenance.lock`
+flagged on 12-16 and re-flagged on 12-19 are **still present**, same 0-byte,
+same 2026-12-13 22:23:44 UTC timestamp — 9 days now. Still need manual
+deletion by Saumitra; re-flagging below.
+
+Per the 12-19 entry's rotation note, technical hygiene was the most-overdue
+slot (last done 12-12), so that's this run's focus.
+
+**Checked (technical hygiene):**
+- Missing alt text: only one `<img>` tag exists on the whole site (the book
+  cover on `curious-writings.html`) — it already has a full, descriptive
+  `alt`. No other `<img>` elements anywhere (articles, homepage, redirect
+  shell), so nothing else to check.
+- CSS/JS reference integrity: every `articles/*.html` links `../css/styles.css`
+  and `../js/listen.js`; `curious-writings.html` links `css/styles.css` and
+  `js/book-player.js` — all four files exist at the referenced paths, no
+  typos in the relative paths.
+- `node --check` on both `js/listen.js` and `js/book-player.js` — both parse
+  clean, no syntax errors.
+- JSON-LD validity: extracted and `json.loads()`-parsed the
+  `application/ld+json` block from all 13 articles plus `curious-writings.html`
+  — all valid JSON, nothing malformed.
+- Per-essay audio path integrity: cross-checked the slug-based paths
+  `js/listen.js` builds (`assets/audio/{slug}.mp3`,
+  `assets/audio/male/{slug}.mp3`, `assets/audio/author/{slug}.mp3`, plus
+  matching `.json` cue files) against the actual files on disk for all 13
+  essays in all three voice folders — complete, no gaps. Same check for the
+  16 book-chapter paths hardcoded in `js/book-player.js` against
+  `assets/audio/book/`, `/male/`, `/author/` and their three `manifest.json`
+  files — all present and consistent.
+- All 13 PDF "Download PDF" links (`articles/NN-slug.pdf`, relative to
+  `articles/`) resolve to an actual file of the same name in `articles/` —
+  verified for all 13.
+- Internal anchor links on the homepage (`#book`, `#timeline`, `#essays`,
+  `#start-here`) all have a matching `id` on the page — no broken jumps.
+- No mixed-content (`http://`) `href`/`src` references anywhere in the site.
+- No duplicate `id` attributes found within any single page (checked the
+  homepage in full, spot-checked two article pages).
+- **Real browser console-error check (new method this pass, not just
+  regex):** staged the homepage, the redirect shell, and 4 representative
+  article pages (incl. the Marathi essay and the two book-player-adjacent
+  essays) into a throwaway local server, ran them through headless
+  Chromium via Playwright, and read `console` + `pageerror` + failed-request
+  events. The only errors seen were (a) Google Analytics/Google Fonts
+  requests blocked by *this sandbox's own* network allowlist, and (b) 404s
+  for audio files I deliberately didn't stage for the quick test (already
+  verified present on disk above) — neither reflects anything broken on the
+  real, deployed site. No genuine JS exceptions, no real broken-resource
+  errors.
+- `<meta name="viewport">` present on every article and the homepage.
+  `<html lang="...">` correct per-essay (`en` for 12, `mr` for essay #10).
+
+**Fixed:** one small, mechanical, zero-risk item — `index.html` (the
+GitHub Pages redirect shell) had a bare `<html>` tag with no `lang`
+attribute, unlike every other page on the site. Added `lang="en"` (one
+attribute, no other change to the file, which is still otherwise a 2-line
+instant meta-refresh with an empty body). Confirmed via `git diff` that
+this is the only content change — the only other line in the diff is this
+log entry.
+
+**Verified:** `GIT_OPTIONAL_LOCKS=0 git status --porcelain` after this run
+shows exactly `docs/audit-log.md` and `index.html` as the only changes;
+`git diff index.html` is the single-attribute addition above. HEAD
+unchanged (`4782023`). The two stray lock files are untouched (same
+timestamps as every prior check) — this sandbox still has no permission to
+delete them.
+
+**Open questions / suggestions for Saumitra:**
+- **Still open, flagged again (now 9 days):** the stranded
+  `.git/HEAD.lock` and `.git/objects/maintenance.lock` files from 12-13 —
+  delete with `rm .git/HEAD.lock .git/objects/maintenance.lock` from a
+  normal terminal before your next commit/pull/merge.
+- **New, minor, not fixed (judgment call, not mechanical):** `index.html`
+  also has no `<meta charset>` declaration and no Google Analytics snippet,
+  unlike every other page. Given it's a 0-byte-body instant redirect with
+  no visible text, neither is likely to matter in practice (servers/browsers
+  default to UTF-8, and GA wouldn't have time to fire before the redirect
+  fires) — flagging rather than changing, same reasoning as the 12-19 GA
+  note. The `lang` attribute felt different enough (purely structural,
+  zero behavioral effect, applies uniformly to every other page) to fix
+  outright; these two felt more like judgment calls, so left for you to
+  decide if you want them touched.
+- No favicon on the site — still open, low priority, carried forward
+  (not mechanical — would need an actual image asset/design choice).
+- All items carried forward unchanged from 12-16/12-19 (none mechanical,
+  all need Saumitra's own input): second local clone at
+  `/Users/curious/Documents/GitHub/curious-writings` unreconciled; the
+  `@curious_poem` Instagram footer link unverifiable by automated tooling;
+  "Physics PhD candidate" bio wording (lagging `curious96.com`'s "recently
+  completed"); essay #07 line 67 likely dropped word; the
+  "thepleys"/"theplas", "Pursuit of Happiness"/"Happyness", "took off the
+  airport"/"massive junk of thoughts" phrasings; "license" vs. "licence"
+  spelling; essay #06's title year (2022) vs. "Jan 2023" byline; essay
+  #11's "Science & Philosophy" card label vs. its plain `data-category`;
+  `sitemap.xml` missing `<lastmod>` on all entries; memoir's British
+  spelling vs. essays' inconsistent American/British mix;
+  `docs/audit-note-2026-09-19.md` / `-09-22.md` fully folded in and safe to
+  delete manually; this log's size (~355KB now) worth an archive/rotation
+  scheme eventually.
+
+**Not done this pass (next rotation):** stale content (last done 12-12,
+now the most overdue slot), links (last done 12-13), typos (last done
+12-16), formatting (last done 12-19).
+
+## 2026-12-23 — Stale-content pass
+
+Fired by the daily scheduled task (trig_01BqD1HKx8E6k6n5YcfTGupE), scheduled
+for 2026-12-23 13:30 UTC. Oriented via `CLAUDE.md`/`README.md`/
+`PROJECT_CONTEXT.md` and this log's tail. Connected folder was again
+`/Users/curious/curious-writings` (the canonical clone), not the
+`Documents/GitHub` path the task prompt names — same known, non-new
+mismatch as every recent entry.
+
+`GIT_OPTIONAL_LOCKS=0 git status` showed only `docs/audit-log.md` and
+`index.html` locally modified (this log's own pending entries plus the
+12-22 `lang="en"` fix, both still uncommitted since this sandbox never
+commits — not mid-edit files to avoid, same as every recent entry).
+Everything else in the repo is clean, so this pass had the full site in
+scope (unlike the 12-08/12-12 stale-content passes, which had ~12 files
+off-limits). No new commits since `4782023` ("Add Google Analytics 4").
+The stray `.git/HEAD.lock` and `.git/objects/maintenance.lock` first
+flagged 12-16 are **still present**, same 0-byte, same 2026-12-13 22:23:44
+UTC timestamp — 10 days now. Still need manual deletion by Saumitra;
+re-flagging below.
+
+Per the 12-22 entry's rotation note, stale content was the most overdue
+slot (last done 12-12), so that's this run's focus.
+
+**Checked (stale content: outdated dates, broken image references, old
+bio/contact details):**
+- Hero stats (`<strong>13</strong>` Essays, `1` Book, `4+` Years) — still
+  accurate against the 13-essay/1-book archive spanning Aug 2021–Dec 2025.
+- **`sitemap.xml` — re-verified, and this is worth flagging: the
+  "no `<lastmod>` dates" item carried forward in this log since at least
+  11-08 is now stale itself.** All 16 entries (homepage, `curious-writings.html`,
+  the book PDF, all 13 articles) now carry `<lastmod>2026-12-13</lastmod>` —
+  added by Saumitra's own 12-13 commit (`d93faea`, "SEO: ... sitemap
+  lastmod"), which this log never caught up on across four stale-content/
+  links passes since. Dropping this item from the open-questions list
+  below; this is the actual fix this pass makes (to the log's own
+  tracking, not the site).
+- `robots.txt` — crawler list and sitemap line unchanged, nothing stale.
+- `llms.txt` / `llms-full.txt` — all 13 essays listed with correct titles,
+  URLs, categories, and dates; essay count, book description, and
+  "65-page" claim all still accurate (see below); only stale item is the
+  already-open "PhD candidate" wording, unchanged.
+- **Actually verified the "65-page" book claim this pass** (prior entries
+  stated it without checking): `pdfinfo` on
+  `assets/book/the-distance-between-two-homes.pdf` reports exactly
+  **65 pages** — matches `README.md`, `CLAUDE.md`, `llms.txt`, and
+  `llms-full.txt` exactly. No stale count.
+- `assets/book/` — all three files (PDF, TeX, cover PNG) present, paths
+  referenced correctly everywhere; the cover PNG is the only `<img>` tag
+  on the whole site and its `src` resolves.
+- `README.md` / `PROJECT_CONTEXT.md` / `CLAUDE.md` — essay table,
+  categories, tech stack, and file structure all match the live 13-essay
+  site; no stale claims found beyond the pre-existing open items below.
+- `index.html` — still a clean redirect (now with `lang="en"` from 12-22),
+  unchanged this pass.
+- Essay-by-essay `datePublished` (JSON-LD) cross-checked against
+  `CLAUDE.md`'s table for all 13 articles — all match exactly except the
+  pre-existing #06 "2022" (table) vs. "2023-01-01" (JSON-LD, byline reads
+  "Jan 2023") discrepancy — not new, still open, still needs Saumitra's
+  call on which is correct.
+- Bio/contact details (`curious96.com`, GitHub handle, Instagram handle,
+  Siyahi link) across all files in scope — unchanged from prior passes.
+  The "Physics PhD candidate" wording (site footer already says just
+  "Physics PhD"; `README.md`/`CLAUDE.md`/`llms.txt`/`llms-full.txt` still
+  say "PhD candidate") remains the one open bio-staleness question — not
+  touched, still needs Saumitra's own preferred wording, not mechanical.
+- No copyright-year or "last updated"/"as of \<year\>" style strings
+  anywhere in the HTML, CSS, or JS that could silently go stale.
+
+**Fixed:** nothing on the live site. The one correction this pass makes is
+to this log's own open-questions list (removing the now-resolved sitemap
+`lastmod` item, see above) — not a site file.
+
+**Verified:** `GIT_OPTIONAL_LOCKS=0 git diff` confirms `index.html`'s only
+change is still the single `lang="en"` attribute from 12-22; `git status
+--porcelain` shows only `docs/audit-log.md` and `index.html` as changes
+after this entry. HEAD unchanged (`4782023`). Lock files untouched (same
+timestamps).
+
+**Open questions / suggestions for Saumitra:**
+- **Still open, flagged again (now 10 days):** the stranded
+  `.git/HEAD.lock` and `.git/objects/maintenance.lock` files from 12-13 —
+  delete with `rm .git/HEAD.lock .git/objects/maintenance.lock` from a
+  normal terminal before your next commit/pull/merge.
+- ~~`sitemap.xml` has no `<lastmod>` dates~~ — **resolved** by your own
+  12-13 commit; removing from this list.
+- The second local clone at `/Users/curious/Documents/GitHub/curious-writings`
+  — still unreconciled (can't verify from here either way).
+- The "Physics PhD candidate" bio wording (`README.md`, `CLAUDE.md`,
+  `llms.txt`, `llms-full.txt`) vs. the site footer's already-updated
+  "Physics PhD" and essay #12/#13's post-PhD Boston-job content — still
+  open, still needs your own wording, not mechanical.
+- Essay #06's title year (2022) vs. its "Jan 2023" publish-date byline —
+  still open.
+- The `@curious_poem` Instagram footer link — still unverifiable by
+  automated tooling, not confirmed broken (links wasn't today's slot).
+- "Physics PhD candidate" and the other small prose/phrasing questions
+  carried in this log for months (essay #07 line 67, "thepleys"/"theplas",
+  "Pursuit of Happiness"/"Happyness", "took off the airport", "massive
+  junk of thoughts", "license"/"licence", essay #11's "Science &
+  Philosophy" card label) — all unchanged, none mechanical, carried
+  forward.
+- No favicon on the site — still open, low priority, needs a new binary
+  asset.
+- The memoir's consistent British spelling vs. the essays' mixed
+  American/British spelling — carried forward.
+- `docs/audit-note-2026-09-19.md` and `docs/audit-note-2026-09-22.md` are
+  still fully folded into this log — safe to delete manually.
+- This log is now ~365KB / 6,300+ lines — an archive/rotation scheme
+  (e.g. splitting by quarter) would keep it easier to skim; not urgent,
+  carried forward.
+
+**Not done this pass (next rotation):** links (last done 12-13, now the
+most overdue slot), typos (last done 12-16), formatting (last done
+12-19), technical hygiene (last done 12-22).
+
+## 2026-12-24 — Links pass
+
+Fired by the daily scheduled task (trig_01BqD1HKx8E6k6n5YcfTGupE), scheduled
+for 2026-12-24 13:30 UTC. Oriented via `CLAUDE.md`/`README.md` and this
+log's tail. Connected folder was again `/Users/curious/curious-writings`
+(the canonical clone), not the `Documents/GitHub` path the task prompt
+names — same known, non-new mismatch as every recent entry.
+
+`GIT_OPTIONAL_LOCKS=0 git status --porcelain` showed `docs/audit-log.md`
+(this log's own pending entries) and `index.html` (the `lang="en"` fix from
+12-22, still uncommitted) locally modified — same two files as every entry
+since 12-22, neither a mid-edit file to avoid (the log is this task's own
+running file; `index.html`'s change is a prior pass's finished, parked fix,
+left untouched again this pass per the "don't touch locally-modified files"
+rule). No new commits since `4782023` ("Add Google Analytics 4"). The stray
+`.git/HEAD.lock` and `.git/objects/maintenance.lock` first flagged 12-16 are
+**still present**, same 0-byte, same 2026-12-13 22:23:44 UTC timestamp — 11
+days now. Still need manual deletion by Saumitra; re-flagging below.
+
+Per the 12-23 entry's rotation note, links was the most-overdue slot (last
+done 12-13), so that's this run's focus.
+
+**Checked (links — internal and external; sitemap/llms.txt coverage):**
+- Fresh Python script (new this pass, not reused) walked every `href=`/
+  `src=` attribute in all 16 site HTML files (homepage, `curious-writings.html`,
+  `index.html`, all 13 articles) that pointed at a local path, resolved it
+  relative to its file's own directory, and checked it exists on disk — 148
+  local links checked, **0 broken**.
+- `sitemap.xml`: all 16 entries (homepage, `curious-writings.html`, the book
+  PDF, all 13 articles) present, URLs correct, `<lastmod>2026-12-13</lastmod>`
+  on every entry (added by Saumitra's own 12-13 commit, already noted
+  resolved in the 12-23 entry) — nothing stale, nothing missing.
+- `llms.txt`: all 13 essays listed with correct titles/URLs/dates, plus the
+  book and the homepage/source-code "Optional" links — matches the live
+  article set exactly.
+- `llms-full.txt`: grepped all `articles/NN-*.html` references — all 13
+  present, none stale or extra.
+- External links, spot-checked live via `WebFetch` (new verification this
+  pass — prior links passes hadn't actually fetched these):
+  - `https://www.curious96.com` — loads fine, correct content (Saumitra's
+    personal/research site).
+  - `https://saumitraphatak.github.io/curious-writings/curious-writings.html`
+    — the live deployed homepage loads fine and matches the repo's current
+    content (confirms the deploy is current, not stale).
+  - `https://saumitraphatak.github.io/curious-writings/` (bare root) —
+    `WebFetch` returned no visible text; this is expected and not a
+    problem — `index.html` is an instant meta-refresh with an empty
+    `<body>` (same file flagged, not newly broken, in the 12-19/12-22
+    entries), and the actual destination page above loads fine.
+  - `https://saumitraphatak.github.io/siyahi-poetry/` — loads fine (the
+    130-poem Siyahi archive cross-linked from every essay footer).
+  - `https://github.com/saumitraphatak/curious-writings` — loads fine as a
+    valid public repo page (cached fetch, not a 404).
+  - `https://www.instagram.com/curious_poem/` — still blocked by
+    Instagram's `robots.txt` for automated fetching (same as every prior
+    pass); genuinely unverifiable by this tooling, not confirmed broken.
+  - `https://github.com/saumitraphatak` (bare profile, linked from
+    `README.md` only, not from any live site page) — fetch service hit a
+    per-site rate limit on `github.com` both times I tried (after already
+    using one `github.com` fetch on the repo URL above); per the rate-limit
+    guidance, did not retry a third time. Not independently verified this
+    pass, but low risk: the repo page under the same account and domain
+    loaded cleanly moments earlier.
+  - `https://fonts.googleapis.com/css2?...` (in `css/styles.css`) and
+    `https://www.googletagmanager.com/gtag/js?id=G-PCC7Y30VRK` (GA script
+    tag) — standard third-party includes, not content links; not fetched,
+    no reason to suspect either is broken.
+
+**Fixed:** nothing — no broken links found, internal or external.
+
+**Verified:** `GIT_OPTIONAL_LOCKS=0 git status --porcelain` after this run
+shows only `docs/audit-log.md` and `index.html` (unchanged `lang="en"` fix)
+as changes. HEAD unchanged (`4782023`). Lock files untouched (same
+timestamps as every prior check).
+
+**Open questions / suggestions for Saumitra:**
+- **Still open, flagged again (now 11 days):** the stranded
+  `.git/HEAD.lock` and `.git/objects/maintenance.lock` files from 12-13 —
+  delete with `rm .git/HEAD.lock .git/objects/maintenance.lock` from a
+  normal terminal before your next commit/pull/merge.
+- **Still parked, uncommitted:** the `index.html` `lang="en"` fix from
+  12-22 is still sitting as a local, uncommitted change — worth a `git add
+  index.html && git commit` whenever you're next at a terminal, just so it
+  isn't floating indefinitely.
+- `https://github.com/saumitraphatak` (bare profile link in `README.md`)
+  — not independently verified this pass due to a fetch-service rate
+  limit on `github.com`; worth a quick manual check next time, though low
+  risk.
+- The `@curious_poem` Instagram footer link — still unverifiable by
+  automated tooling (robots-disallowed), not confirmed broken.
+- All other items carried forward unchanged (none mechanical, all need
+  Saumitra's own input): second local clone at
+  `/Users/curious/Documents/GitHub/curious-writings` unreconciled;
+  "Physics PhD candidate" bio wording (`README.md`/`CLAUDE.md`/`llms.txt`/
+  `llms-full.txt`) lagging the site footer's already-updated "Physics PhD";
+  essay #06's title year (2022) vs. "Jan 2023" byline; essay #07 line 67
+  likely dropped word; "thepleys"/"theplas", "Pursuit of
+  Happiness"/"Happyness", "took off the airport"/"massive junk of
+  thoughts" phrasings; "license" vs. "licence" spelling; essay #11's
+  "Science & Philosophy" card label vs. its plain `data-category`; no
+  favicon; `index.html` missing `<meta charset>`/GA snippet (judgment
+  call, not fixed, see 12-22 entry); memoir's consistent British spelling
+  vs. essays' inconsistent American/British mix;
+  `docs/audit-note-2026-09-19.md` / `-09-22.md` fully folded in and safe to
+  delete manually; this log's size (~370KB now, 6,295+ lines) worth an
+  archive/rotation scheme eventually.
+
+**Not done this pass (next rotation):** typos (last done 12-16, now the
+most overdue slot), formatting (last done 12-19), technical hygiene (last
+done 12-22), stale content (last done 12-23).
