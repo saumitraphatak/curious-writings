@@ -7088,3 +7088,115 @@ it done.
 **Not done this pass (next rotation):** typos (last done 12-25, now the
 most overdue slot), formatting (last done 12-26), technical hygiene (last
 done 12-27), stale content (last done 12-28).
+
+## 2026-12-30 — Typos pass
+
+Fired by the daily scheduled task (trig_01BqD1HKx8E6k6n5YcfTGupE), scheduled
+for 2026-12-30 13:30 UTC. Oriented via `CLAUDE.md`/`README.md` and this
+log's tail. Connected folder was again `/Users/curious/curious-writings`
+(the canonical clone, confirmed via `get_device_info`), not the
+`Documents/GitHub` path the task prompt names — same known, non-new
+mismatch as every recent entry.
+
+**Notable since the last entry (12-29):** the working tree is now clean
+again — `HEAD` moved from `a5fb312` to `52d7c7e` (Saumitra's own commit,
+"...", Dec 29 17:53 EST, a few hours after that day's pass ran), which
+folded in the 12-29 pass's own pending `docs/audit-log.md` entry and the
+`sitemap.xml` `<lastmod>` fix from 12-28 that had been sitting uncommitted
+across several runs. `.git/_to_delete/` still holds its two timestamped
+subfolders from 12-25 — unchanged, still harmless, still a manual
+`rm -rf .git/_to_delete` whenever convenient. No stray `.lock` files
+directly under `.git/` or `.git/objects/`.
+
+Per the 12-29 entry's rotation note, typos was the most-overdue slot (last
+done 12-25, 5 days back), so that's this run's focus.
+
+**Checked (typos):**
+- Fresh Python regex sweep (new script, not reused) across all 13
+  `articles/*.html`, `index.html`, `curious-writings.html`, `app.html`,
+  `README.md`, `CLAUDE.md`, `PROJECT_CONTEXT.md`, `llms.txt`,
+  `llms-full.txt`, `sitemap.xml`, `robots.txt`, and the memoir
+  `assets/book/the-distance-between-two-homes.tex` (24 files), for ~90
+  common misspelling patterns plus doubled-word detection — 9 raw hits,
+  all dismissed on inspection: two `app.html` "doubled" hits were CSS
+  shorthand (`margin: 0 0`), two in essay #10 were regex artifacts on
+  Devanagari combining/matra characters (not real repeated words), and
+  five were `judgement` (British spelling) in essays #02, #03, and the
+  `.tex` book source three times — a legitimate spelling variant, not a
+  misspelling (see open items below), left untouched exactly as
+  `license`/`licence` has been in every prior pass.
+- Read essay #10 (`10-ek-unhali-sahal.html`, the Marathi essay) in full,
+  not just for mojibake this time — rendered and read the actual
+  Devanagari text (not just scanned for encoding markers): no misspellings
+  or garbled words found; `<meta charset="UTF-8">` confirmed intact. The
+  essay's card-excerpt sentence is deliberately reused as the opening line
+  of the body paragraph (a repeated-sentence teaser pattern, not a
+  duplication error).
+- Manually re-read, in full, the article bodies of essays #11
+  (`11-life-quantum-physics.html`), #12 (`12-boston-experience.html`), and
+  #13 (`13-learnings-of-education.html`) — the most-overdue slot for a
+  manual read (last covered by the 12-10 pass, 20 days back; #01–#06 was
+  covered 12-16, #07–#09 was covered 12-25). All three read clean: no
+  misspellings, no doubled words, no dropped words. The mixed
+  British/American spelling (`realise`/`realize`, `flavor`/`colour` etc.
+  both appear within #13) is consistent with the known carried-forward
+  item below, not new.
+- `aspell`/`hunspell`/`ispell` still unavailable on this device; `pip
+  install pyspellchecker` still blocked by the network allow-list (not
+  retried this pass — established in prior entries). Regex + manual
+  reading remains the only available method.
+
+**Fixed:** nothing — no misspellings or mechanical typos found. Tenth
+consecutive clean typo pass (10-27, 11-05, 11-13, 11-18, 11-25, 12-05,
+12-10, 12-16, 12-25, 12-30).
+
+**Verified:** `GIT_OPTIONAL_LOCKS=0 git status --porcelain` after this run
+shows only this log entry as a change. HEAD unchanged (`52d7c7e`). No
+stray `.git/*.lock` files present.
+
+**Open questions / suggestions for Saumitra:**
+- The second local clone at `/Users/curious/Documents/GitHub/curious-writings`
+  — still unreconciled (can't verify from here either way).
+- The "Physics PhD candidate" bio wording (`README.md`, `CLAUDE.md`,
+  `llms.txt`, `llms-full.txt`) vs. the site footer's already-updated
+  "Physics PhD" and essay #12/#13's post-PhD Boston-job content — still
+  open, still needs your own wording, not mechanical.
+- Essay #06's title year (2022) vs. its "Jan 2023" publish-date byline —
+  still open.
+- The `@curious_poem` Instagram footer link — still unverifiable by
+  automated tooling, not confirmed broken (links wasn't today's slot).
+- The small prose/phrasing questions carried in this log for months
+  (essay #07 line 67, "thepleys"/"theplas", "Pursuit of
+  Happiness"/"Happyness", "took off the airport", "massive junk of
+  thoughts", "license"/"licence", essay #11's "Science & Philosophy" card
+  label) — all unchanged, none mechanical, carried forward.
+- New, same spirit as the above: essays #02 and #03, and the memoir `.tex`
+  source (3 instances), use "judgement" (British spelling); the rest of
+  the site mixes British/American spelling throughout, so this isn't
+  flagged as an error — just noting it alongside the existing
+  `license`/`licence` observation in case you ever want one consistent
+  house style. Not touched.
+- The memoir's consistent British spelling vs. the essays' mixed
+  American/British spelling — carried forward.
+- The service-worker-registration console error flagged 12-27 — still
+  open, still needs a check from a real Chrome/Safari (not this pass's
+  slot).
+- `sw.js`'s cache-busting `VERSION` is still `'v1'` — still a judgment
+  call per `CLAUDE.md`'s "bump VERSION after big changes" rule, still not
+  bumped by me (not this pass's slot).
+- The new footer links' JSON-LD `sameAs` question from 12-28 (AMO
+  Toolkit/RealWorld Academy/Chess Coach not listed there) — still your
+  call, not mechanical.
+- `docs/audit-note-2026-09-19.md` and `docs/audit-note-2026-09-22.md` are
+  still fully folded into this log — safe to delete manually.
+- `.git/_to_delete/` still holds its two timestamped subfolders of stray
+  `.lock` files from 12-25 — harmless, `rm -rf .git/_to_delete` whenever
+  convenient.
+- **This log is now ~415KB / ~7,100 lines** — the archive/rotation
+  suggestion keeps getting carried forward without action; still
+  flagging, still a quick mechanical change if you'd like it done (e.g. a
+  quarterly split into `docs/audit-log-2026-q4.md`) — just say so.
+
+**Not done this pass (next rotation):** formatting (last done 12-26, now
+the most overdue slot), technical hygiene (last done 12-27), stale
+content (last done 12-28), links (last done 12-29).
