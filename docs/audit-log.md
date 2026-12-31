@@ -7200,3 +7200,111 @@ stray `.git/*.lock` files present.
 **Not done this pass (next rotation):** formatting (last done 12-26, now
 the most overdue slot), technical hygiene (last done 12-27), stale
 content (last done 12-28), links (last done 12-29).
+
+## 2026-12-31 — Formatting/rendering consistency pass
+
+Fired by the daily scheduled task (trig_01BqD1HKx8E6k6n5YcfTGupE), scheduled
+for 2026-12-31 13:30 UTC. Oriented via `CLAUDE.md`/`README.md` and this
+log's tail. Connected folder was again `/Users/curious/curious-writings`
+(the canonical clone, confirmed via `get_device_info`), not the
+`Documents/GitHub` path the task prompt names — same known, non-new
+mismatch as every recent entry.
+
+`GIT_OPTIONAL_LOCKS=0 git status` showed a clean working tree (no local
+modifications at all, not even this log — the 12-30 entry had already
+been committed as `584ff96` by the time this run started). HEAD unchanged
+since: `584ff96`, Saumitra's own commit folding in the 12-30 typos-pass
+log entry. No stray `*.lock` files directly under `.git/`. `.git/_to_delete/`
+still holds its relocated stray lock files from 12-25 (now 13 timestamped
+subfolders / 30 files by a fresh count — close to, not identical to, the
+29-file count reported 12-26; could be an earlier miscount or one more
+file swept in since, either way still inert and still a manual
+`rm -rf .git/_to_delete` whenever convenient, not investigated further as
+it's harmless and outside today's slot).
+
+Per the 12-30 entry's rotation note, formatting was the most-overdue slot
+(last done 12-26, 5 days back), so that's this run's focus.
+
+**Checked (formatting/rendering consistency):**
+- All 13 `articles/*.html` checked against the template in `CLAUDE.md`
+  (fresh regex sweep, not reused) for canonical URL / `og:url` / JSON-LD
+  `url` all matching the expected path, `category-tag`, both `read-time`
+  spans, `article-lede`, `article-divider`, `article-footer-nav`,
+  `listen.js` script tag, `styles.css` link, site-header/site-footer,
+  `article-page-header`, and valid parseable JSON-LD — all 13 OK, no
+  mismatches.
+- Full HTML tag-balance check (proper parser, not regex counts) across
+  all 13 articles plus `index.html`, `curious-writings.html`, and
+  `app.html` — every file's tag stack closes cleanly, no mismatches, no
+  unclosed tags, no stray closing tags.
+- Heading-level usage across all 16 pages: no skipped levels (e.g. no
+  `h1`→`h3` jumps) anywhere on the site.
+- Category-tag CSS classes (`cat-journey` through `cat-marathi`, 7 total)
+  cross-checked against `css/styles.css` — all 7 still have matching
+  rules, matching `CLAUDE.md`'s table.
+- Homepage card grid (`curious-writings.html`): all 13 `article-card`
+  entries cross-checked against their corresponding article page for
+  category, read-time, essay number, and `card-lang` byline (language ·
+  month/year) — all 13 match exactly between card and article page
+  (essay #06 still reads "Jan 2023" on both sides consistently, vs.
+  `CLAUDE.md`'s "2022" table entry — the already-open, non-mechanical
+  item, not a new mismatch).
+- Footer prev/next navigation chain walked link-by-link across all 13
+  essays — unbroken, correct sequence #01→#13, with the two documented
+  edge cases (#01 and #13 both show `← All essays` instead of a prev/next
+  link) exactly as specified in `CLAUDE.md`.
+- No duplicate `id` attributes within any of the 16 HTML files.
+- Mechanical markup hygiene swept across all 16 pages: no literal tab
+  characters, no CRLF line endings, no trailing whitespace, no unescaped
+  bare `&` in any `href` attribute — all clean.
+- `css/styles.css` and all three JS files (`listen.js`, `pwa.js`, `sw.js`)
+  checked for brace/paren/bracket balance — all balanced (`styles.css`:
+  296/296 braces — up from the 294 reported 12-19/12-26, consistent with
+  the PWA install-panel CSS added 12-25, not drift/damage).
+- Image/alt audit: still only two `<img>` tags site-wide
+  (`curious-writings.html`'s book cover, `app.html`'s app icon), both with
+  `alt` attributes present (descriptive and empty-but-intentional
+  respectively, as in every prior pass) — unchanged.
+- Manifest/PWA asset check: all three `manifest.webmanifest` icon
+  references (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`)
+  and both `<link rel="icon">`/`<link rel="apple-touch-icon">` targets
+  exist on disk under `assets/app/` — no missing icons.
+- `index.html`'s minimal redirect shim re-confirmed as intentionally
+  different in structure from the other two top-level pages (no
+  manifest/apple-touch-icon links, since it immediately redirects to
+  `curious-writings.html` via meta-refresh + JS) — not an inconsistency,
+  by design.
+
+**Fixed:** nothing — no formatting/rendering inconsistencies found. Clean
+pass, consistent with 12-26, 12-19, and 12-10 before it.
+
+**Verified:** `GIT_OPTIONAL_LOCKS=0 git status --porcelain` after this run
+shows only this log entry as a change. HEAD unchanged (`584ff96`). No
+stray `.lock` files directly under `.git/`.
+
+**Open questions / suggestions for Saumitra:** all carried forward
+unchanged — second local clone at `/Users/curious/Documents/GitHub/curious-writings`
+unreconciled; "Physics PhD candidate" wording (`README.md`/`CLAUDE.md`/
+`llms.txt`/`llms-full.txt`) vs. the site footer's already-updated "Physics
+PhD"; essay #06's title year (2022) vs. "Jan 2023" byline; the small
+prose/phrasing questions carried for months (essay #07 line 67,
+"thepleys"/"theplas", "Pursuit of Happiness"/"Happyness", "took off the
+airport", "massive junk of thoughts", "license"/"licence", essay #11's
+"Science & Philosophy" card label); the memoir's consistent British
+spelling vs. the essays' mixed American/British spelling (including the
+"judgement"/British-spelling note added 12-30); the
+service-worker-registration console error flagged 12-27 (still needs a
+real-browser check, not a sandbox one); `sw.js`'s `VERSION` still `'v1'`
+despite several commits since the PWA feature shipped 12-25 (judgment
+call per `CLAUDE.md`, not bumped by me); the footer links' JSON-LD
+`sameAs` question from 12-28 (AMO Toolkit/RealWorld Academy/Chess Coach
+not listed there); `index.html` still has no Google Analytics snippet,
+unlike every other page (judgment call, not fixed); `docs/audit-note-2026-09-19.md`
+/ `-09-22.md` still fully folded in and safe to delete manually;
+`.git/_to_delete/` still safe to `rm -rf` manually; this log's size (now
+~425KB / ~7,300 lines) still worth an archive/rotation scheme whenever
+you'd like it done.
+
+**Not done this pass (next rotation):** technical hygiene (last done
+12-27, now the most overdue slot), stale content (last done 12-28), links
+(last done 12-29), typos (last done 12-30).
