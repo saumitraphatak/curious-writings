@@ -7308,3 +7308,222 @@ you'd like it done.
 **Not done this pass (next rotation):** technical hygiene (last done
 12-27, now the most overdue slot), stale content (last done 12-28), links
 (last done 12-29), typos (last done 12-30).
+
+## 2027-01-01 — Technical hygiene pass
+
+Fired by the daily scheduled task (trig_01BqD1HKx8E6k6n5YcfTGupE), scheduled
+for 2027-01-01 13:30 UTC. Oriented via `CLAUDE.md`/`README.md` and this
+log's tail. Connected folder was `/Users/curious/curious-writings` (the
+canonical clone, confirmed via `get_device_info`), not the
+`Documents/GitHub` path the task prompt names — same known, non-new
+mismatch as every recent entry.
+
+`GIT_OPTIONAL_LOCKS=0 git status` showed a clean working tree (no local
+modifications at all, not even this log — the 12-31 entry had already
+been committed as `d5fe230` by the time this run started). HEAD unchanged
+since: `d5fe230`. No stray `*.lock` files directly under `.git/`.
+(`.git/_to_delete/` clutter from prior runs not re-checked today — inert,
+already logged, outside today's slot.)
+
+Per the 12-31 entry's rotation note, technical hygiene was the
+most-overdue slot (last done 12-27, 5 days back), so that's this run's
+focus.
+
+**Checked (technical hygiene):**
+- `node --check` on every file in `js/*.js` (`book-player.js`,
+  `listen.js`, `pwa.js` — `book-player.js` is new since the last hygiene
+  pass, added for the audiobook feature) and `sw.js` — all parse clean,
+  no syntax errors.
+- Every `src=`/`href=` reference across `index.html`,
+  `curious-writings.html`, `app.html`, and all 13 `articles/*.html`
+  resolved against the filesystem with a fresh script (217 local
+  references checked) — all exist, nothing missing.
+- `sitemap.xml` parses as valid XML.
+- Swept all of `js/*.js` and `sw.js` for leftover `console.log`/
+  `console.debug`/`debugger` statements — none found.
+- Image/alt audit across all 16 HTML pages — every `<img>` tag has an
+  `alt` attribute.
+- No duplicate `id` attributes in any of the 16 HTML pages.
+- `manifest.webmanifest`'s three icon references (`icon-192.png`,
+  `icon-512.png`, `icon-maskable-512.png`) all exist on disk under
+  `assets/app/`.
+- `css/styles.css` brace balance (296/296) and all of `js/*.js` + `sw.js`
+  brace/paren/bracket balance — all balanced.
+- Confirmed `css/styles.css` is referenced correctly (relative path) from
+  every page that links it.
+- `sw.js`'s `VERSION` still `'v1'` — re-confirmed, not bumped (same
+  judgment call carried since 12-25, noted below).
+- **Live-browser re-check of the service-worker registration issue
+  flagged 12-27** (homepage and `app.html`, via the built-in browser):
+  same symptom reproduces exactly — one console error per page load,
+  `"An unknown error occurred when fetching the script."`, no uncaught
+  page errors, page renders and works normally either way.
+  **New this pass:** went one step further than 12-27's check. A direct
+  `fetch()` of `sw.js`'s own URL from the page returns `200 OK`,
+  `content-type: application/javascript; charset=utf-8`, correct
+  `content-length` (2166 bytes), no redirect — i.e. the server's actual
+  HTTP response for the script is completely correct. Then called
+  `navigator.serviceWorker.register()` directly (not just loading the
+  page and watching `pwa.js`'s own call) against the same URL and got the
+  identical `TypeError: Failed to register a ServiceWorker ... An unknown
+  error occurred when fetching the script.` So the script itself, its
+  MIME type, and the server's response are all ruled out — the failure
+  is specific to the privileged service-worker fetch path, not to
+  anything `fetch()` or a normal page load sees. That narrows this
+  further toward "this embedded/automated browser's service-worker
+  subsystem is restricted," and further away from a bug in the site's
+  own files, though it's still not a substitute for a real-device check.
+- Did not re-run the full formatting/rendering sweep (done 12-31) or the
+  link-liveness check (done 12-29) — stayed in this rotation's lane.
+
+**Fixed:** nothing — no mechanical technical-hygiene bug found in the
+site's own files this pass.
+
+**Verified:** `GIT_OPTIONAL_LOCKS=0 git status --porcelain` after this run
+shows only this log entry as a change. HEAD unchanged (`d5fe230`). No
+stray `.lock` files directly under `.git/`.
+
+**Open questions / suggestions for Saumitra:**
+- **Service-worker registration** (carried from 12-27, with new
+  evidence): still reproduces in this audit's browser tool on every page
+  load, still silently caught so nothing visibly breaks, and now more
+  strongly pointing at a tooling/environment restriction rather than a
+  site bug — `sw.js`'s own HTTP response is verified correct
+  (200, right MIME type, right length, no redirect) via a direct
+  `fetch()` from the page, and the registration call itself fails with
+  the same generic error regardless. Still worth the two-minute real
+  Chrome/Safari DevTools → Application → Service Workers check whenever
+  you're next on the live site, to confirm the "works offline" /
+  installable-app promise is actually landing for real visitors. If it
+  registers fine there, this whole thread can be closed out as a sandbox
+  artifact.
+- `sw.js`'s `VERSION` still `'v1'`, unchanged since the PWA feature
+  shipped 12-25, now 8+ commits deep since the last bump (several more
+  touching the install UI/copy since 12-27) — still a judgment call per
+  `CLAUDE.md`, still not bumped by me.
+- The second local clone at `/Users/curious/Documents/GitHub/curious-writings`
+  — still unreconciled, can't verify from here.
+- "Physics PhD candidate" wording (`README.md`/`CLAUDE.md`/`llms.txt`/
+  `llms-full.txt`) vs. the site footer's already-updated "Physics PhD" —
+  still open, still your call.
+- Essay #06's title year (2022) vs. its "Jan 2023" byline — still open.
+- Small prose/phrasing questions carried for months (essay #07 line 67,
+  "thepleys"/"theplas", "Pursuit of Happiness"/"Happyness", "took off the
+  airport", "massive junk of thoughts", "license"/"licence", essay #11's
+  "Science & Philosophy" card label) — unchanged, none mechanical,
+  carried forward.
+- The memoir's consistent British spelling vs. the essays' mixed
+  American/British spelling — carried forward.
+- `docs/audit-note-2026-09-19.md` / `-09-22.md` still fully folded in and
+  safe to delete manually; `.git/_to_delete/` still safe to
+  `rm -rf` manually.
+- This log is now ~430KB / ~7,400 lines — the archive/rotation
+  suggestion keeps getting carried forward without action; still a quick
+  mechanical change whenever you'd like it done.
+- `index.html` still has no Google Analytics snippet, unlike every other
+  page — judgment call, not fixed.
+
+**Not done this pass (next rotation):** stale content (last done 12-28,
+now the most overdue slot), links (last done 12-29), typos (last done
+12-30), formatting (last done 12-31).
+
+## 2027-01-02 — Stale content pass
+
+Fired by the daily scheduled task (trig_01BqD1HKx8E6k6n5YcfTGupE), scheduled
+for 2027-01-02 13:30 UTC. Oriented via `CLAUDE.md`/`README.md` and this
+log's tail (fresh session, no memory of prior runs). Connected folder was
+`/Users/curious/curious-writings` (the canonical clone, confirmed via
+`get_device_info`), not the `Documents/GitHub` path the task prompt names —
+same known, non-new mismatch as every recent entry.
+
+`GIT_OPTIONAL_LOCKS=0 git status` showed only this log file as modified
+(the 01-01 entry, still uncommitted — this task never commits, so that's
+expected, not a Saumitra-in-progress edit). No other file was locally
+modified, so nothing was off-limits today. HEAD unchanged: `d5fe230`. No
+stray `*.lock` files directly under `.git/`.
+
+Per the 01-01 entry's rotation note, stale content was the most-overdue
+slot (last done 12-28, 5 days back), so that's this run's focus.
+
+**Checked (stale content: outdated dates, broken image references, old
+bio/contact details):**
+- Hero stats (`<strong>13</strong>` Essays, `curious-writings.html`) and
+  the essay count in `llms.txt`/`llms-full.txt`/`README.md`/`CLAUDE.md` —
+  still accurate against the 13-essay archive.
+- All local `src=`/`href=` references across `index.html`,
+  `curious-writings.html`, `app.html`, and all 13 `articles/*.html`
+  re-resolved against the filesystem with a fresh script — all exist,
+  nothing missing (consistent with 01-01's hygiene-pass count).
+- `sitemap.xml` — all 17 entries checked against each file's actual
+  `git log` last-commit date: the 16 HTML entries all correctly show
+  `<lastmod>2026-12-27</lastmod>`, matching their real last-touched commit
+  exactly; the book PDF entry correctly still shows
+  `<lastmod>2026-12-13</lastmod>` (its real last content change was
+  2026-07-02; 12-13 reflects whenever lastmod fields were bulk-added, per
+  12-27's note, and nothing about the PDF is new since). No drift since
+  12-28's fix — nothing to bump this pass.
+- `sitemap.xml` URL list cross-checked against `articles/` and the
+  top-level HTML files — all 13 essays present, nothing stale or extra;
+  `index.html` correctly omitted (redirect only, per `CLAUDE.md`).
+- `llms.txt`/`llms-full.txt` essay-by-essay titles, URLs, categories, and
+  one-line summaries cross-checked against the 13 live articles — all
+  match, no stale entries.
+- Essay-by-essay `datePublished` (JSON-LD) cross-checked against
+  `CLAUDE.md`'s table and the homepage's `card-lang` bylines for all 13
+  articles — all match except the pre-existing #06 "2022" (table/title)
+  vs. "Jan 2023" (byline/JSON-LD) discrepancy — not new, still open.
+- Bio/contact details (`curious96.com`, GitHub handle, Instagram handle,
+  JSON-LD `sameAs` list) — unchanged from prior passes, all links point
+  where they claim. The "Physics PhD candidate" vs. site footer's
+  already-updated "Physics PhD" gap remains open — not mechanical, still
+  needs Saumitra's own wording.
+- `PROJECT_CONTEXT.md` re-read in full — no dated claims, nothing stale;
+  its "Good Future Improvements" list (previous/next links, richer
+  metadata) describes features already shipped, but that's a content
+  judgment about the wishlist, not a mechanical staleness bug, so left
+  untouched.
+- No copyright-year or "last updated"/"as of \<year\>" style strings found
+  anywhere in the HTML, CSS, or JS that could silently go stale (same
+  finding as 12-28).
+- `manifest.webmanifest`'s icon references and `google8a0c77e6409e4ccc.html`
+  (Search Console verification) spot-checked — present, unchanged,
+  nothing stale.
+- Did not re-run the full technical-hygiene sweep (done 01-01), the
+  link-liveness check (last done 12-29), the typo pass (last done 12-30),
+  or the formatting/rendering sweep (last done 12-31) — stayed in this
+  rotation's lane.
+
+**Fixed:** nothing — no genuine staleness found this pass; everything
+checked either matches the live site or is an existing, already-logged
+open question.
+
+**Verified:** `GIT_OPTIONAL_LOCKS=0 git status --porcelain` after this run
+shows only this log entry as a change. HEAD unchanged (`d5fe230`). No
+stray `.lock` files directly under `.git/`.
+
+**Open questions / suggestions for Saumitra:** all carried forward
+unchanged — second local clone at `/Users/curious/Documents/GitHub/curious-writings`
+unreconciled; "Physics PhD candidate" wording (`README.md`/`CLAUDE.md`/
+`llms.txt`/`llms-full.txt`) vs. the site footer's already-updated "Physics
+PhD" (essay #12/#13's post-PhD Boston-job content makes this gap more
+visible, not new); essay #06's title year (2022) vs. "Jan 2023" byline;
+the small prose/phrasing questions carried for months (essay #07 line 67,
+"thepleys"/"theplas", "Pursuit of Happiness"/"Happyness", "took off the
+airport", "massive junk of thoughts", "license"/"licence", essay #11's
+"Science & Philosophy" card label); the memoir's consistent British
+spelling vs. the essays' mixed American/British spelling; the
+service-worker-registration console error (still needs a real-browser
+check, not a sandbox one — see 01-01's evidence); `sw.js`'s `VERSION`
+still `'v1'` despite many commits since the PWA feature shipped 12-25
+(judgment call per `CLAUDE.md`, not bumped by me); the footer links' JSON-LD
+`sameAs` question (AMO Toolkit/RealWorld Academy/Chess Coach not listed
+there); `index.html` still has no Google Analytics snippet, unlike every
+other page (judgment call, not fixed); `docs/audit-note-2026-09-19.md`
+/ `-09-22.md` still fully folded in and safe to delete manually;
+`.git/_to_delete/` still safe to `rm -rf` manually; this log's size (now
+~435KB / ~7,500 lines) still worth an archive/rotation scheme whenever
+you'd like it done.
+
+**Not done this pass (next rotation):** links (last done 12-29, now the
+most overdue slot), typos (last done 12-30), formatting (last done
+12-31), technical hygiene (last done 01-01).
